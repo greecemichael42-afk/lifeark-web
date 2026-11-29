@@ -1585,6 +1585,7 @@ const hdr=document.getElementById('hdr');
 
     // ---- 3) «اقرأ أيضًا» — two neighbours, after the write-box (the last thing on the page is a next read)
     var A = {
+      'article-hope': ['ومن يعيد إليَّ أنا الأمل؟', 'And Who Will Give Hope Back to Me?', 'العلاج و حدوده', 'Therapy &amp; Its Limits'],
       'article-forgive-all': ['سيغفر الرب للجميع', 'The Lord Will Forgive Everyone', 'الرحمة والرجاء', 'Mercy &amp; Hope'],
       'article-crushed-dreams': ['أحلام مطحونة في علب حلوى على شكل قلب', 'Crushed Dreams in Heart-Shaped Candy Boxes', 'الحب والوحدة', 'Love &amp; Loneliness'],
       'article-self-forgiveness': ['لا طريق إلى السماء دون المرور بالجحيم', 'No Road to Heaven Without Passing Through Hell', 'الذنب ومغفرة النفس', 'Guilt &amp; Self-Forgiveness'],
@@ -1608,13 +1609,14 @@ const hdr=document.getElementById('hdr');
       'article-adhd': ['ADHD: ما وراء الصورة الشائعة', 'ADHD: Beyond the Common Picture', 'فرط الحركة وتشتت الانتباه', 'ADHD']
     };
     var R = {
+      'article-hope': ['article-utopia', 'article-pain'],
       'article-forgive-all': ['article-self-forgiveness', 'article-eden'],
       'article-crushed-dreams': ['article-abandonment', 'article-self-forgiveness'],
       'article-self-forgiveness': ['article-forgive-all', 'article-grief'],
       'article-grief': ['article-self-forgiveness', 'article-healing'],
       'article-trauma-lens': ['article-survivor', 'article-amina-trauma'],
       'article-survivor': ['article-trauma-lens', 'article-amina-trauma'],
-      'article-utopia': ['article-dbt', 'article-pain'],
+      'article-utopia': ['article-hope', 'article-dbt'],
       'article-amina-trauma': ['article-survivor', 'article-trauma-lens'],
       'article-abandonment': ['article-crushed-dreams', 'article-healing'],
       'article-healing': ['article-grief', 'article-abandonment'],
