@@ -1585,6 +1585,7 @@ const hdr=document.getElementById('hdr');
 
     // ---- 3) «اقرأ أيضًا» — two neighbours, after the write-box (the last thing on the page is a next read)
     var A = {
+      'article-avoid-pain': ['أن تتألم كي لا تتألم', 'To Hurt So As Not to Hurt', 'المعاناة والتجنب', 'Suffering &amp; Avoidance'],
       'article-rescued': ['الذين لم يتعلّموا كيف يُنقَذون', 'Those Who Never Learned How to Be Rescued', 'الاحتياج والرحمة', 'Need &amp; Compassion'],
       'article-hope': ['ومن يعيد إليَّ أنا الأمل؟', 'And Who Will Give Hope Back to Me?', 'العلاج و حدوده', 'Therapy &amp; Its Limits'],
       'article-forgive-all': ['سيغفر الرب للجميع', 'The Lord Will Forgive Everyone', 'الرحمة والرجاء', 'Mercy &amp; Hope'],
@@ -1610,7 +1611,8 @@ const hdr=document.getElementById('hdr');
       'article-adhd': ['ADHD: ما وراء الصورة الشائعة', 'ADHD: Beyond the Common Picture', 'فرط الحركة وتشتت الانتباه', 'ADHD']
     };
     var R = {
-      'article-rescued': ['article-survivor', 'article-crushed-dreams'],
+      'article-avoid-pain': ['article-rescued', 'article-grief'],
+      'article-rescued': ['article-avoid-pain', 'article-survivor'],
       'article-hope': ['article-utopia', 'article-pain'],
       'article-forgive-all': ['article-self-forgiveness', 'article-eden'],
       'article-crushed-dreams': ['article-abandonment', 'article-self-forgiveness'],
