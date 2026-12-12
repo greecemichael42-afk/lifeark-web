@@ -34,6 +34,11 @@ const hdr=document.getElementById('hdr');
   })();
   const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  // Books hero fan: on touch, the first tap on the series stack spreads its covers; the next tap opens a book.
+  (function(){ const s=document.querySelector('.hero-media.fan .fan-series'); if(!s) return;
+    s.addEventListener('click',e=>{ if(!s.classList.contains('spread') && window.matchMedia('(hover:none)').matches){ e.preventDefault(); s.classList.add('spread'); } });
+    document.addEventListener('click',e=>{ if(!s.contains(e.target)) s.classList.remove('spread'); });
+  })();
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Cinematic stagger — cascade the reveal of cards that sit in a grid/flex row.
   // Skips prose (block-flow parents) and any element that already carries a manual .d1–.d6 delay.
