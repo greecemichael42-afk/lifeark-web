@@ -1134,7 +1134,9 @@
   .hero-media.fan > .hmcover.fan-card{height:auto}
   .hero-media.fan.in .fan-card{animation:fanDeal .95s var(--ease) backwards;animation-delay:calc(.25s + var(--i)*80ms)}
   @keyframes fanDeal{from{transform:translateX(0) translateY(14px) rotate(calc(var(--d)*-1.4deg));opacity:.0}}
-  .hero-media.fan .fan-card:hover,.hero-media.fan .fan-card:focus-visible,.hero-media.fan .fan-series:focus-within,.hero-media.fan .fan-series.spread{translate:0 -20px;scale:1.07;z-index:60}
+  .hero-media.fan{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+  .hero-media.fan .fan-card:hover,.hero-media.fan .fan-card:focus-visible,.hero-media.fan .fan-card.lift,.hero-media.fan .fan-series:focus-within,.hero-media.fan .fan-series.spread{translate:0 -20px;scale:1.07;z-index:60}
+  .hero-media.fan > .hmcover.fan-card.lift{border-color:var(--gold);box-shadow:0 42px 72px -26px rgba(217,182,117,.5)}
   .hero-media.fan > .hmcover.fan-card:hover{transform:translateX(calc(var(--d)*var(--sp)*-1)) translateY(calc(var(--d)*var(--d)*5px)) rotate(calc(var(--d)*-5.5deg))}
   .hero-media.fan .fan-series{border:0;box-shadow:none;overflow:visible}
   .hero-media.fan .fan-series .hmcover{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;transition:transform .5s var(--ease),box-shadow .4s,border-color .4s}

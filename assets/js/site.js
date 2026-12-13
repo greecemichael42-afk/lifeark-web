@@ -38,6 +38,12 @@ const hdr=document.getElementById('hdr');
   (function(){ const s=document.querySelector('.hero-media.fan .fan-series'); if(!s) return;
     s.addEventListener('click',e=>{ if(!s.classList.contains('spread') && window.matchMedia('(hover:none)').matches){ e.preventDefault(); s.classList.add('spread'); } });
     document.addEventListener('click',e=>{ if(!s.contains(e.target)) s.classList.remove('spread'); });
+    // Touch: sliding a finger across the fan lifts the card under it, like hover on a laptop (vertical drags still scroll the page).
+    const fan=s.closest('.fan'); let cur=null;
+    const lift=c=>{ if(c===cur) return; if(cur) cur.classList.remove('lift'); if(c!==s) s.classList.remove('spread'); cur=c; if(c) c.classList.add('lift'); };
+    const at=e=>{ const t=e.touches[0]; if(!t) return; const el=document.elementFromPoint(t.clientX,t.clientY); const c=el&&el.closest?el.closest('.fan-card'):null; if(c&&fan.contains(c)) lift(c); };
+    fan.addEventListener('touchmove',at,{passive:true});
+    document.addEventListener('touchstart',e=>{ if(!fan.contains(e.target)) lift(null); },{passive:true});
   })();
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Cinematic stagger — cascade the reveal of cards that sit in a grid/flex row.
