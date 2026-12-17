@@ -1607,6 +1607,7 @@ const hdr=document.getElementById('hdr');
 
     // ---- 3) «اقرأ أيضًا» — two neighbours, after the write-box (the last thing on the page is a next read)
     var A = {
+      'article-self-harm': ['جسدٌ يُكتب عليه ما عجز صاحبه عن قوله', 'A Body Written On With What Its Owner Could Not Say', 'إيذاء الذات', 'Self-Harm'],
       'article-emptiness': ['الفراغ الذي لن يمتلئ', 'The Emptiness That Will Not Be Filled', 'الفراغ والقبول', 'Emptiness &amp; Acceptance'],
       'article-avoid-pain': ['أن تتألم كي لا تتألم', 'To Hurt So As Not to Hurt', 'المعاناة والتجنب', 'Suffering &amp; Avoidance'],
       'article-rescued': ['الذين لم يتعلّموا كيف يُنقَذون', 'Those Who Never Learned How to Be Rescued', 'الاحتياج والرحمة', 'Need &amp; Compassion'],
@@ -1634,7 +1635,8 @@ const hdr=document.getElementById('hdr');
       'article-adhd': ['ADHD: ما وراء الصورة الشائعة', 'ADHD: Beyond the Common Picture', 'فرط الحركة وتشتت الانتباه', 'ADHD']
     };
     var R = {
-      'article-emptiness': ['article-avoid-pain', 'article-bpd'],
+      'article-self-harm': ['article-emptiness', 'article-bpd'],
+      'article-emptiness': ['article-self-harm', 'article-avoid-pain'],
       'article-avoid-pain': ['article-emptiness', 'article-rescued'],
       'article-rescued': ['article-avoid-pain', 'article-survivor'],
       'article-hope': ['article-utopia', 'article-pain'],
