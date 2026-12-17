@@ -190,7 +190,7 @@ html[dir="rtl"] .xb-count{justify-content:flex-end}
 /* ---------- the tree ---------- */
 .xm-tree{display:block;pointer-events:none}
 .xm-tree-hero{position:absolute;z-index:2;left:1%;--th:min(76vh,720px);top:calc(100vh - var(--th));top:calc(100svh - var(--th));width:min(28vw,420px);height:var(--th);opacity:0;animation:xmFadeIn 1.4s .3s ease forwards}
-@media(max-width:900px){.xm-tree-hero{left:50%;margin-left:-80px;width:160px;--th:196px;top:54px}.hero .hero-inner{padding-top:max(clamp(120px,17vh,190px),176px)}}
+@media(max-width:900px){.xm-tree-hero{left:50%;margin-left:-80px;width:160px;--th:196px;top:92px}.hero .hero-inner{padding-top:max(clamp(120px,17vh,190px),214px)}}
 /* bundle stage: the tree stands behind, the two books lie under it as the gifts */
 .xb-tree{position:absolute;left:-6%;top:-8%;width:112%;height:96%;pointer-events:auto;cursor:ew-resize;touch-action:pan-y}
 .xb-stage .xb-books{inset:auto 0 0 0;height:50%}
@@ -202,3 +202,34 @@ html[dir="rtl"] .xb-count{justify-content:flex-end}
 .xb-stage .xb-tie .bow::before,.xb-stage .xb-tie .bow::after{top:-22px;width:38px;height:28px;border-width:6px}
 .xb-stage .xb-tie .knot{width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:5px}
 .xb-price .xb-usd{font-size:1.25rem;font-weight:700;color:#F0CE8E;direction:ltr;unicode-bidi:isolate}
+/* ---------- string lights under the header ---------- */
+.xm-lights{position:fixed;top:0;left:0;width:100%;z-index:49;pointer-events:none}
+/* ---------- snow globe (home) ---------- */
+.xm-globe-sec{position:relative;padding:56px 0 44px;text-align:center;background:linear-gradient(180deg,var(--t950),var(--t900));overflow:hidden}
+.xm-globe{width:min(400px,78vw);aspect-ratio:1/1.2;margin:0 auto}
+.xm-globe canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none}
+.xm-globe canvas:active{cursor:grabbing}
+.xm-globe-hint{margin:12px 0 0;color:#F0CE8E;font-size:.9rem;letter-spacing:.08em;opacity:.7}
+/* ---------- reading candle (articles) ---------- */
+.xm-candle{position:fixed;right:16px;bottom:92px;width:66px;height:200px;z-index:230;pointer-events:none;opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+.xm-candle.on{opacity:1;transform:none}
+@media(max-width:700px){.xm-candle{right:-3px;bottom:78px;width:30px;height:92px}}
+/* ---------- live gift card (gift form) ---------- */
+.xm-gcard-stage{perspective:900px;padding:6px 0 2px;touch-action:pan-y}
+.xm-gcard{position:relative;max-width:340px;margin:0 auto;border-radius:14px;padding:3px;background:linear-gradient(135deg,#F0CE8E,#8a6a2c 40%,#F0CE8E 70%,#B6913F);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(14px) scale(.95);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .6s;box-shadow:0 26px 40px -22px rgba(0,0,0,.85)}
+.xm-gcard.in{opacity:1;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.xm-gcard.pulse{animation:xmCardPulse .6s ease}
+@keyframes xmCardPulse{0%{box-shadow:0 26px 40px -22px rgba(0,0,0,.85),0 0 0 0 rgba(240,206,142,.55)}100%{box-shadow:0 26px 40px -22px rgba(0,0,0,.85),0 0 0 14px rgba(240,206,142,0)}}
+.xm-gcard .gc-in{position:relative;border-radius:12px;padding:20px 20px 14px;background:radial-gradient(120% 90% at 50% 0,#5c1728,#2b0a14 72%);color:#F6E9CF;text-align:center;overflow:hidden}
+.xm-gcard .gc-in::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(240,206,142,.5) 1px,transparent 1.4px);background-size:22px 22px;opacity:.22;pointer-events:none}
+.xm-gcard .gc-in svg{position:relative;width:38px;height:48px;margin:0 auto 8px;display:block}
+.xm-gcard .gc-row{position:relative;display:flex;gap:8px;justify-content:center;align-items:baseline;flex-wrap:wrap}
+.xm-gcard .gc-row small{color:#D9B675;font-size:.8rem}
+.xm-gcard .gc-row b{font-family:"Aref Ruqaa",serif;font-size:1.4rem;font-weight:700;color:#fff;overflow-wrap:anywhere}
+.xm-gcard .gc-row b.empty{opacity:.35}
+.xm-gcard .gc-note{position:relative;font-family:"Aref Ruqaa",serif;font-size:1.08rem;line-height:1.9;margin:8px 0;min-height:1.9em;white-space:pre-wrap;overflow-wrap:anywhere;color:#F6E9CF}
+.xm-gcard .gc-from b{font-size:1.12rem}
+.xm-gcard .gc-book{position:relative;margin-top:10px;padding-top:8px;border-top:1px solid rgba(217,182,117,.35);font-size:.74rem;color:#D9B675}
+.xm-gcard .gc-rib{position:absolute;z-index:2;top:0;left:22px;width:16px;height:38px;background:linear-gradient(180deg,#e0473f,#8f1420);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.xm-gcard .gc-sparks{position:absolute;left:-30px;top:-30px;width:calc(100% + 60px);height:calc(100% + 60px);pointer-events:none}
+@media(prefers-reduced-motion:reduce){.xm-gcard{transition:none}.xm-candle{transition:none}}
