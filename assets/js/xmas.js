@@ -439,12 +439,94 @@ if(home){ var scrim=home.querySelector('.hero-scrim'), night=el('div','xm-night'
   function wake(){ if(reduce){ draw(); return; } if(!running && visible && !document.hidden){ running=true; last=performance.now(); requestAnimationFrame(frame); } }
   var dragging=false, lx=0, ly=0, asked=false;
   function askMotion(){ if(asked) return; asked=true; try{ if(window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission==='function') DeviceMotionEvent.requestPermission().catch(function(){}); }catch(_){} }
-  cv.addEventListener('pointerdown',function(e){ dragging=true; lx=e.clientX; ly=e.clientY; try{ cv.setPointerCapture(e.pointerId); }catch(_){} askMotion(); shake((R()-.5)*1.2,-1.1,.75); rotv+=(R()-.5)*.5; ovy-=30; });
+  cv.addEventListener('pointerdown',function(e){ dragging=true; lx=e.clientX; ly=e.clientY; try{ cv.setPointerCapture(e.pointerId); }catch(_){} askMotion(); shake((R()-.5)*1.2,-1.1,.75); rotv+=(R()-.5)*.5; ovy-=30; user(.64); });
   cv.addEventListener('pointermove',function(e){ if(!dragging && e.pointerType!=='mouse') return; var dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY; if(!dragging){ if(Math.abs(dx)+Math.abs(dy)>14) shake(dx*.01,dy*.01,.12); return; }
-    ovx+=dx*9; ovy+=dy*5; rotv+=dx*.004; shake(dx*.03,dy*.03,Math.min(.9,(Math.abs(dx)+Math.abs(dy))/40)); });
+    ovx+=dx*9; ovy+=dy*5; rotv+=dx*.004; shake(dx*.03,dy*.03,Math.min(.9,(Math.abs(dx)+Math.abs(dy))/40)); user(Math.min(.3,(Math.abs(dx)+Math.abs(dy))/150)); });
   ['pointerup','pointercancel','pointerleave'].forEach(function(ev){ cv.addEventListener(ev,function(){ dragging=false; }); });
-  var la=null; addEventListener('devicemotion',function(e){ var a=e.accelerationIncludingGravity; if(!a || !visible) return; if(la){ var dx=a.x-la.x, dy=a.y-la.y, m=Math.abs(dx)+Math.abs(dy)+Math.abs(a.z-la.z); if(m>7){ shake(-dx*.12,dy*.12,Math.min(1,m/22)); rotv+=dx*.01; } } la={x:a.x,y:a.y,z:a.z}; },{passive:true});
+  var la=null; addEventListener('devicemotion',function(e){ var a=e.accelerationIncludingGravity; if(!a || !visible) return; if(la){ var dx=a.x-la.x, dy=a.y-la.y, m=Math.abs(dx)+Math.abs(dy)+Math.abs(a.z-la.z); if(m>7){ shake(-dx*.12,dy*.12,Math.min(1,m/22)); rotv+=dx*.01; user(Math.min(.5,m/36)); } } la={x:a.x,y:a.y,z:a.z}; },{passive:true});
   size(); addEventListener('resize',function(){ size(); draw(); }); draw();
+  /* ---- 6b) a card bursts out of the globe on a real shake: one line of
+     Michael's own writing (essays, posts, books — verbatim), never repeated
+     until all have been seen; it can be saved or shared as a picture. ---- */
+  var QUOTES=[
+    'لقد أخذ منك الماضي ما استطاع أخذه في ذلك الوقت، فلا تمنحه بقية حياتك أيضًا.',
+    'ليس مطلوبًا منك أن تدفن نفسك بجوار كل شيء دفنته الحياة.',
+    'حياتك أكبر من الشيء الذي فقدته.',
+    'نحن لا نمحو كل ما عشناه لكي نتمكن من استقبال ما سنعيشه.',
+    'من الممكن أن تستعيد حياتك دون أن تبرئ من آذاك.',
+    'ماذا لو سمحت لنفسك بأن تشتاق دون أن تعود؟',
+    'أستطيع أن أتمنى لو كانت حياتي مختلفة، وأن أعيش الحياة الموجودة بالفعل.',
+    'إلى متى ستظل تقدم لهذه الخسائر سنوات جديدة من عمرك؟',
+    'أن أتعلم الحزن بدلًا من قضاء حياتي أهرب منه.',
+    'تعرف كيف تهرب من الهشاشة، لكنك لم تتعلم كيف تستريح.',
+    'ماذا تريد من الحياة حين لا تعود مطالبًا بأن تثبت لأحد أنك استطعت النجاة منها؟',
+    'لن يصفق لك أحد لأنك توقفت عن كراهية نفسك.',
+    'ربما تشعر فقط أن الحياة أصبحت ممكنة مرة أخرى.',
+    'يمكن أن تتوقف عن محاولة إثبات ندمك بتدمير نفسك.',
+    'أن تخرج وقد فقدت وهمك القديم عن نفسك، دون أن تفقد حقك في أن تصبح شخصًا أفضل.',
+    'المحبة ليست مسابقة في القدرة على الألم.',
+    'ليس كل من يبكي أكثر يحب أكثر.',
+    'من قال إن علينا إخراج الموتى من قلوبنا حتى نستطيع استعادة حياتنا؟',
+    'التوقف عن الحياة لا يعطّل الزمن.',
+    'هناك آلام ينبغي أن نتعلم احتمالها، وهناك آلام ينبغي أن نكف عن صناعتها.',
+    'لقد بكى الإنسان بما يكفي.',
+    'فإن كان لا بد أن تُغلق أبواب شيء إلى الأبد، فلتكن أبواب الجحيم، لا أبواب الرحمة.',
+    'ليست كل مغادرة نضجًا، وليست كل إقامة شجاعة.',
+    'أحيانًا بنخلط بين إننا نقدر نستغنى، وبين إننا لازم نستغنى.',
+    'عاوز علاج يساعدك ترجع لحياتك، مش ياخد حياتك كلها.',
+    'ما تفسده العلاقات القديمة تصلحه علاقات جديدة طيبة.',
+    'لو حسيت إنك بتنسى، ارجع للورقة، ارجع للصفحة، ارجع لنفسك.',
+    'أعلم طريقتي في النجاة، وهي مسؤوليتي.'
+  ];
+  var stage=el('div','xm-q','<canvas class="xm-q-sparks" aria-hidden="true"></canvas><div class="xm-q-flash" aria-hidden="true"></div>'+
+    '<div class="xm-q-card" role="dialog" aria-live="polite" dir="rtl"><div class="xm-q-in">'+
+      '<button type="button" class="xm-q-x" aria-label="إغلاق">×</button>'+
+      '<div class="xm-q-top">LIFE ARK · 2027</div><div class="xm-q-star" aria-hidden="true">✦</div>'+
+      '<p class="xm-q-text"></p>'+
+      '<div class="xm-q-by">مايكل جابي</div>'+
+      '<div class="xm-q-foot"><span class="xm-q-no"></span><button type="button" class="xm-q-share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5h14v-5"/></svg><span class="lead-ar">صورة</span><span class="lead-en">Image</span></button></div>'+
+    '</div></div>');
+  sec.appendChild(stage);
+  var qCard=stage.querySelector('.xm-q-card'), qText=stage.querySelector('.xm-q-text'), qNo=stage.querySelector('.xm-q-no'), qFlash=stage.querySelector('.xm-q-flash'), qSp=Sparks(stage.querySelector('.xm-q-sparks'));
+  var energy=0, cardOpen=false, lastCard=0, openedAt=0, curQ=-1, order=[], pos=0, popping=false;
+  function arNum(n){ return String(n).replace(/\d/g,function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+  function loadOrder(){ try{ var o=JSON.parse(localStorage.getItem('lifeark-globe-q')||'null'); if(o && o.o && o.o.length===QUOTES.length){ order=o.o; pos=o.p||0; return; } }catch(_){}
+    order=QUOTES.map(function(_,i){ return i; }); for(var i=order.length-1;i>0;i--){ var j=Math.floor(R()*(i+1)), t=order[i]; order[i]=order[j]; order[j]=t; } pos=0; }
+  function nextQ(){ if(!order.length) loadOrder(); if(pos>=order.length){ var lastI=order[order.length-1]; order=[]; try{ localStorage.removeItem('lifeark-globe-q'); }catch(_){} loadOrder(); if(order[0]===lastI){ order.push(order.shift()); } }
+    var q=order[pos++]; try{ localStorage.setItem('lifeark-globe-q',JSON.stringify({o:order,p:pos})); }catch(_){} return q; }
+  function showCard(){ curQ=nextQ(); qText.textContent=QUOTES[curQ]; qNo.textContent=arNum(curQ+1)+' / '+arNum(QUOTES.length); qText.classList.toggle('long',QUOTES[curQ].length>62);
+    stage.classList.add('open'); cardOpen=true; popping=false; openedAt=performance.now(); tiltLoop(); }
+  function closeCard(){ if(!cardOpen) return; stage.classList.remove('open'); cardOpen=false; lastCard=performance.now(); energy=0; }
+  function pop(){ if(popping) return; popping=true; energy=0; shake((R()-.5)*2,-2.2,1); rotv+=(R()<.5?-1:1)*.45; ovy-=60;
+    if(reduce){ showCard(); return; }
+    qSp.size(); var sr=stage.getBoundingClientRect(), br=box.getBoundingClientRect(), gx=br.left-sr.left+br.width/2, gy=br.top-sr.top+br.width*.48;
+    qFlash.style.left=gx+'px'; qFlash.style.top=gy+'px'; qFlash.classList.remove('go'); void qFlash.offsetWidth; qFlash.classList.add('go');
+    setTimeout(function(){ qSp.burst(gx,gy,small?46:70,1.25); shake((R()-.5)*2,-1.6,1); },230);
+    setTimeout(function(){ if(cardOpen) stage.classList.remove('open'); setTimeout(showCard,cardOpen?260:0); cardOpen=false; },420); }
+  function user(p){ if(popping) return; var now=performance.now(); if(cardOpen){ if(p>=.4 && now-openedAt>1400){ energy+=p; if(energy>=1.1) pop(); } return; } if(now-lastCard<900) return; energy+=p; if(energy>=1) pop(); }
+  setInterval(function(){ if(energy>0) energy=Math.max(0,energy-.14); },300);
+  function tiltLoop(){ if(!cardOpen || reduce) return; requestAnimationFrame(tiltLoop); qCard.style.setProperty('--ry',((pointer.x-.5)*16).toFixed(2)+'deg'); qCard.style.setProperty('--rx',((.5-pointer.y)*12).toFixed(2)+'deg'); }
+  stage.addEventListener('click',function(e){ if(!cardOpen) return; if(e.target.closest('.xm-q-share')) return; if(e.target.closest('.xm-q-x') || !e.target.closest('.xm-q-card')) closeCard(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeCard(); });
+  function wrapLines(g,text,maxW){ var words=text.split(' '), lines=[], line=''; for(var i=0;i<words.length;i++){ var t=line?line+' '+words[i]:words[i]; if(g.measureText(t).width>maxW && line){ lines.push(line); line=words[i]; } else line=t; } if(line) lines.push(line); return lines; }
+  function picture(){ var W=1080, H=1350, c=document.createElement('canvas'); c.width=W; c.height=H; var g=c.getContext('2d'), fam=getComputedStyle(qText).fontFamily||'serif';
+    var bg=g.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#040b1c'); bg.addColorStop(.55,'#0c2140'); bg.addColorStop(1,'#061726'); g.fillStyle=bg; g.fillRect(0,0,W,H);
+    var mg=g.createRadialGradient(W*.5,H*.2,0,W*.5,H*.2,W*.8); mg.addColorStop(0,'rgba(240,206,142,.20)'); mg.addColorStop(1,'rgba(240,206,142,0)'); g.fillStyle=mg; g.fillRect(0,0,W,H);
+    var seed=curQ*97+13; function rnd(){ seed=(seed*16807)%2147483647; return seed/2147483647; }
+    for(var i=0;i<150;i++){ var x=rnd()*W, y=rnd()*H, s=1+rnd()*4; g.globalAlpha=.15+rnd()*.55; g.fillStyle='#fff'; g.beginPath(); g.arc(x,y,s,0,TAU); g.fill(); } g.globalAlpha=1;
+    var gold=g.createLinearGradient(0,0,W,H); gold.addColorStop(0,'#F0CE8E'); gold.addColorStop(.45,'#8a6a2c'); gold.addColorStop(.7,'#F0CE8E'); gold.addColorStop(1,'#B6913F');
+    g.strokeStyle=gold; g.lineWidth=5; g.strokeRect(54,54,W-108,H-108); g.lineWidth=1.5; g.strokeRect(74,74,W-148,H-148);
+    g.textAlign='center'; g.textBaseline='middle'; g.fillStyle='#F0CE8E'; g.font='600 34px "Cormorant Garamond",serif'; try{ g.letterSpacing='8px'; }catch(_){} g.fillText('LIFE ARK · 2027',W/2,170); try{ g.letterSpacing='0px'; }catch(_){}
+    g.font='52px serif'; g.fillText('✦',W/2,250);
+    g.direction='rtl'; var fs=QUOTES[curQ].length>62?62:74; g.font='700 '+fs+'px '+fam; var lines=wrapLines(g,QUOTES[curQ],W-260), lh=fs*1.75, y0=H*.5-(lines.length-1)*lh/2+10;
+    g.fillStyle='#F7F3E8'; g.shadowColor='rgba(0,0,0,.5)'; g.shadowBlur=18; for(i=0;i<lines.length;i++) g.fillText(lines[i],W/2,y0+i*lh); g.shadowBlur=0;
+    g.fillStyle='#F0CE8E'; g.font='600 40px '+fam; g.fillText('مايكل جابي',W/2,H-250);
+    g.direction='ltr'; g.fillStyle='rgba(240,206,142,.75)'; g.font='500 30px "Cormorant Garamond",serif'; g.fillText('lifearkdbt.com',W/2,H-150);
+    return c; }
+  stage.querySelector('.xm-q-share').addEventListener('click',function(){ var c; try{ c=picture(); }catch(_){ return; }
+    c.toBlob(function(b){ if(!b) return; var name='lifeark-2027-'+(curQ+1)+'.png', file=null; try{ file=new File([b],name,{type:'image/png'}); }catch(_){}
+      if(file && navigator.canShare && navigator.canShare({files:[file]})){ navigator.share({files:[file]}).catch(function(){}); return; }
+      var u=URL.createObjectURL(b), a=el('a'); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(u); },4000); },'image/png'); });
   var first=true; onVisible(sec,function(v){ visible=v; if(v){ size(); wake(); if(first){ first=false; setTimeout(function(){ shake(.4,-1.4,1); rotv+=.25; },350); } } else running=false; },.15);
   document.addEventListener('visibilitychange',function(){ if(document.hidden) running=false; else wake(); });
 })();
