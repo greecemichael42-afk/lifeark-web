@@ -13,7 +13,7 @@
 
 /* Seasonal layer — Christmas 2026. Loads assets/css/xmas.css + assets/js/xmas.js until the end of 7 Jan 2027 (Cairo),
    then loads nothing and the site is exactly as before. ?xmas=0 / ?xmas=1 force it off / on for testing. */
-(function(){ var V='2026121804', on=Date.now()<Date.UTC(2027,0,7,22,0,0), q=location.search;
+(function(){ var V='2026121805', on=Date.now()<Date.UTC(2027,0,7,22,0,0), q=location.search;
   if(/[?&]xmas=0/.test(q)) on=false; if(/[?&]xmas=1/.test(q)) on=true; if(!on) return;
   var l=document.createElement('link'); l.rel='stylesheet'; l.href='assets/css/xmas.css?v='+V; document.head.appendChild(l);
   var s=document.createElement('script'); s.src='assets/js/xmas.js?v='+V; s.defer=true; document.head.appendChild(s);

@@ -255,7 +255,7 @@ if(home){ var scrim=home.querySelector('.hero-scrim'), night=el('div','xm-night'
         '<li>'+CHECK+'<span><span class="lead-ar">نسختان PDF تصلان على إيميلك بعد تأكيد الدفع</span><span class="lead-en">Two PDFs emailed to you once payment is confirmed</span></span></li>'+
         (GIFT_WIRED?'<li>'+CHECK+'<span><span class="lead-ar">ويمكن إرسالهما هدية باسمك إلى إيميل شخص آخر</span><span class="lead-en">Or send them as a gift, in your name, to someone else&rsquo;s email</span></span></li>':'')+
       '</ul>'+
-      '<div class="xb-price"><s><span class="lead-ar">600 ج.م</span><span class="lead-en">600 EGP</span></s><b><span class="lead-ar">500 ج.م</span><span class="lead-en">500 EGP</span></b></div>'+
+      '<div class="xb-price"><s><span class="lead-ar">600 ج.م</span><span class="lead-en">600 EGP</span></s><b><span class="lead-ar">500 ج.م</span><span class="lead-en">500 EGP</span></b><span class="xb-usd xb-sep">/</span><span class="xb-usd">$50</span></div>'+
       '<div class="xb-count" id="xbCount"></div>'+
       '<p class="xb-until"><span class="lead-ar">ينتهي العرض مع نهاية يوم ٧ يناير</span><span class="lead-en">The offer ends at the close of 7 January</span></p>'+
       '<div class="xb-buy"><button type="button" class="btn btn-gold" data-xb="buy"><span class="lead-ar">اطلب الكتابين</span><span class="lead-en">Order Both Books</span></button>'+
@@ -289,7 +289,7 @@ if(home){ var scrim=home.querySelector('.hero-scrim'), night=el('div','xm-night'
   document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-order]'); if(b && !b.hasAttribute('data-xb-proxy')) clean(); },true);
   function open(kind){ var any=document.querySelector('[data-order]'); if(!any) return; any.setAttribute('data-xb-proxy',''); any.click(); any.removeAttribute('data-xb-proxy'); clean(); mode=kind;
     prod.value=NAME+(kind==='gift'?' · هدية / Gift':'');
-    if(feeAr) feeAr.textContent='حوّل قيمة الكتابين (500 ج.م) إلى:'; if(feeEn) feeEn.textContent='Transfer the price of both books (500 EGP) to:';
+    if(feeAr) feeAr.textContent='حوّل قيمة الكتابين (500 ج.م / $50) إلى:'; if(feeEn) feeEn.textContent='Transfer the price of both books (500 EGP / $50) to:';
     if(kind==='gift'){ var g=el('div','xm-giftfields',
         '<div class="gh"><span class="lead-ar">بيانات الهدية</span><span class="lead-en">Gift details</span></div>'+
         '<div><label><span class="lead-ar">اسم من تُهدى إليه</span><span class="lead-en">Recipient&rsquo;s name</span></label><input type="text" name="gift_name" /></div>'+
@@ -313,7 +313,7 @@ if(home){ var scrim=home.querySelector('.hero-scrim'), night=el('div','xm-night'
       gift={ name:gn.value.trim(), email:ge.value.trim(), note:((gt&&gt.value)||'').trim().slice(0,400) }; }
     var file=rc.files[0], ref=(f.reference.value||'').trim()||'—';
     var send=function(b64){ ['relations-1','relations-2'].forEach(function(key,n){
-        var payload={ name:gift?gift.name:name, email:gift?gift.email:email, whatsapp:wa, book:key, method:f.method.value, reference:ref+' · باندل العيد (500 ج.م للكتابين) — '+(n+1)+' من 2', receipt:b64?{ name:file.name, type:file.type, dataBase64:b64 }:null };
+        var payload={ name:gift?gift.name:name, email:gift?gift.email:email, whatsapp:wa, book:key, method:f.method.value, reference:ref+' · باندل العيد (500 ج.م / $50 للكتابين) — '+(n+1)+' من 2', receipt:b64?{ name:file.name, type:file.type, dataBase64:b64 }:null };
         if(gift){ payload.giftFrom=name; payload.giverEmail=email; payload.giftNote=gift.note; payload.reference+=' · هدية'; }
         try{ fetch(ORDER_ENDPOINT,{method:'POST',body:JSON.stringify(payload),mode:'no-cors'}).catch(function(){}); }catch(_){} });
       var v=document.getElementById('orderView'), d=document.getElementById('orderDone'); if(v) v.style.display='none'; if(d) d.style.display='block'; var c=modal.querySelector('.modal-card'); if(c) c.scrollTop=0; clean(); };

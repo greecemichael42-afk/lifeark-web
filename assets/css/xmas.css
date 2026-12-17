@@ -201,3 +201,4 @@ html[dir="rtl"] .xb-count{justify-content:flex-end}
 .xm-bundle.open .xb-stage .xb-bk.b2{transform:translate3d(-96%,4%,50px) rotateY(24deg) rotateZ(-5deg)}
 .xb-stage .xb-tie .bow::before,.xb-stage .xb-tie .bow::after{top:-22px;width:38px;height:28px;border-width:6px}
 .xb-stage .xb-tie .knot{width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:5px}
+.xb-price .xb-usd{font-size:1.25rem;font-weight:700;color:#F0CE8E;direction:ltr;unicode-bidi:isolate}
