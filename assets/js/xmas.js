@@ -18,7 +18,7 @@ var snowOff=false; try{ snowOff=localStorage.getItem('lifeark-snow')==='off'; }c
 if(snowOff) root.classList.add('xm-nosnow');
 var R=Math.random, TAU=Math.PI*2;
 var END=Date.UTC(2027,0,7,21,59,59);           // 7 Jan 2027, 23:59:59 Cairo
-var GIFT_WIRED=false;                           // gift delivery (dedication email) needs a backend update first
+var GIFT_WIRED=true;                            // gift delivery (dedication email) needs a backend update first
 var ORDER_ENDPOINT='https://script.google.com/macros/s/AKfycbw9g6PGoRBuyK1nep1U45EoSBAI0ZUKjI2wXaTdV7Iv-7HWHz-tJNj_yWPSWD4ZBElg/exec'; // same book-delivery web app as site.js
 
 function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
@@ -307,9 +307,14 @@ if(home){ var scrim=home.querySelector('.hero-scrim'), night=el('div','xm-night'
     if(!name){ bad(f.fullname); return; } if(!wa){ bad(f.whatsapp); return; }
     if(!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ bad(f.email); return; }
     var rc=f.querySelector('input[type=file][name="payment_receipt"]'); if(!rc || !rc.files || !rc.files.length){ if(rc){ bad(rc); rc.scrollIntoView({block:'center'}); } return; }
+    var gift=null; if(mode==='gift'){ var gn=f.querySelector('[name=gift_name]'), ge=f.querySelector('[name=gift_email]'), gt=f.querySelector('[name=gift_note]');
+      if(!gn || !(gn.value||'').trim()){ if(gn){ bad(gn); gn.scrollIntoView({block:'center'}); } return; }
+      if(!ge || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((ge.value||'').trim())){ if(ge){ bad(ge); ge.scrollIntoView({block:'center'}); } return; }
+      gift={ name:gn.value.trim(), email:ge.value.trim(), note:((gt&&gt.value)||'').trim().slice(0,400) }; }
     var file=rc.files[0], ref=(f.reference.value||'').trim()||'—';
     var send=function(b64){ ['relations-1','relations-2'].forEach(function(key,n){
-        var payload={ name:name, email:email, whatsapp:wa, book:key, method:f.method.value, reference:ref+' · باندل العيد (500 ج.م للكتابين) — '+(n+1)+' من 2', receipt:b64?{ name:file.name, type:file.type, dataBase64:b64 }:null };
+        var payload={ name:gift?gift.name:name, email:gift?gift.email:email, whatsapp:wa, book:key, method:f.method.value, reference:ref+' · باندل العيد (500 ج.م للكتابين) — '+(n+1)+' من 2', receipt:b64?{ name:file.name, type:file.type, dataBase64:b64 }:null };
+        if(gift){ payload.giftFrom=name; payload.giverEmail=email; payload.giftNote=gift.note; payload.reference+=' · هدية'; }
         try{ fetch(ORDER_ENDPOINT,{method:'POST',body:JSON.stringify(payload),mode:'no-cors'}).catch(function(){}); }catch(_){} });
       var v=document.getElementById('orderView'), d=document.getElementById('orderDone'); if(v) v.style.display='none'; if(d) d.style.display='block'; var c=modal.querySelector('.modal-card'); if(c) c.scrollTop=0; clean(); };
     var r=new FileReader(); r.onload=function(){ send(String(r.result).split(',')[1]||''); }; r.onerror=function(){ send(''); }; r.readAsDataURL(file);
