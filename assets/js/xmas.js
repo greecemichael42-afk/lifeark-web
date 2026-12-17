@@ -25,6 +25,9 @@ function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.classNam
 function onVisible(node,cb,th){ var io=new IntersectionObserver(function(es){ es.forEach(function(e){ cb(e.isIntersecting,e); }); },{threshold:th||0}); io.observe(node); return io; }
 var pointer={x:.5,y:.5};
 addEventListener('pointermove',function(e){ pointer.x=e.clientX/innerWidth; pointer.y=e.clientY/innerHeight; },{passive:true});
+addEventListener('touchmove',function(e){ var t=e.touches[0]; if(t){ pointer.x=t.clientX/innerWidth; pointer.y=t.clientY/innerHeight; } },{passive:true});
+// phones: tilting the device moves the snow and the tree the way the mouse does on a laptop (where the browser allows it without a prompt)
+if(window.DeviceOrientationEvent && !(typeof DeviceOrientationEvent.requestPermission==='function')) addEventListener('deviceorientation',function(e){ if(e.gamma==null) return; pointer.x=Math.max(0,Math.min(1,.5+e.gamma/50)); pointer.y=Math.max(0,Math.min(1,.5+((e.beta||45)-45)/60)); },{passive:true});
 var lastScroll=scrollY, scrollKick=0;
 addEventListener('scroll',function(){ scrollKick+=scrollY-lastScroll; lastScroll=scrollY; },{passive:true});
 
@@ -60,9 +63,9 @@ function Snow(host,opt){
     else if(layer===1){ f.r=1.6+R()*2.2; f.vy=34+R()*30; f.a=.55+R()*.4; f.z=.45+R()*.25; f.amp=12+R()*14; }
     else { f.r=9+R()*17; f.vy=74+R()*60; f.a=.14+R()*.2; f.z=.85+R()*.5; f.amp=22+R()*26; f.gold=R()<.22; }
     return f; }
-  function seed(){ var d=(opt.density||1)*(small?.62:1), area=W*H, n0=Math.min(240,area/5200*d), n1=Math.min(110,area/13000*d), n2=Math.min(26,area/78000*d), i;
+  function seed(){ var d=(opt.density||1)*(small?1.7:1), area=W*H, n0=Math.min(240,area/5200*d), n1=Math.min(110,area/13000*d), n2=Math.min(26,area/78000*d), i;
     flakes=[]; for(i=0;i<n0;i++) flakes.push(mk(0)); for(i=0;i<n1;i++) flakes.push(mk(1)); for(i=0;i<n2;i++) flakes.push(mk(2));
-    stars=[]; if(opt.stars){ var ns=small?46:90; for(i=0;i<ns;i++) stars.push({x:R()*W,y:R()*H*.46,r:.5+R()*1.3,ph:R()*TAU,sp:.6+R()*2.2}); } }
+    stars=[]; if(opt.stars){ var ns=small?70:90; for(i=0;i<ns;i++) stars.push({x:R()*W,y:R()*H*.46,r:.5+R()*1.3,ph:R()*TAU,sp:.6+R()*2.2}); } }
   function frame(t){ if(!running) return; requestAnimationFrame(frame);
     var dt=Math.min(.05,(t-last)/1000||0); last=t;
     px+=(pointer.x-px)*.04; py+=(pointer.y-py)*.04;
@@ -116,7 +119,7 @@ function Sparks(cv){
 function Tree(cv,opt){
   opt=opt||{};
   var ctx=cv.getContext('2d'), W=0,H=0,dpr=1, running=false, visible=false, last=0, started=0, ang=R()*TAU, spd=.24, spdT=.24, pxs=.5;
-  var NF=small?1700:(opt.dense?3400:2600), TIERS=7, fol=[], lights=[], balls=[], i;
+  var NF=small?2400:(opt.dense?3400:2600), TIERS=7, fol=[], lights=[], balls=[], i;
   var GREENS=[]; for(i=0;i<28;i++){ GREENS.push('hsl('+(152-i*.5)+','+(52-i*.4)+'%,'+(6+i*1.25)+'%)'); }
   var GL={ warm:glowSprite(48,[[0,'rgba(255,250,230,1)'],[.18,'rgba(255,214,130,.95)'],[.5,'rgba(255,170,70,.28)'],[1,'rgba(255,150,50,0)']]),
            white:glowSprite(48,[[0,'rgba(255,255,255,1)'],[.2,'rgba(220,235,255,.9)'],[.5,'rgba(170,200,255,.25)'],[1,'rgba(160,190,255,0)']]),
@@ -126,8 +129,8 @@ function Tree(cv,opt){
   function prof(y){ var s=(y*TIERS)%1; return (.05+.95*Math.pow(y,.9))*(.7+.3*s); }
   (function build(){ var y,a,rr,p,f;
     for(i=0;i<NF;i++){ y=Math.pow(R(),.55); p=prof(y); rr=p*(.3+.7*Math.sqrt(R())); fol.push({y:y+(rr/p)*.022,a:R()*TAU,r:rr,sh:R(),sz:1.3+R()*2.4,frost:(rr>p*.84 && R()<.2)}); }
-    var NL=small?110:170; for(i=0;i<NL;i++){ f=i/NL; y=.07+f*.9; lights.push({f:f,y:y,a:f*TAU*8.5+R()*.25,r:prof(y)*1.02,ph:R()*TAU,k:R()<.14?'white':(R()<.12?'red':'warm'),sz:.8+R()*.6}); }
-    var NB=small?20:30; for(i=0;i<NB;i++){ f=(i+.5)/NB; y=.17+f*.8; balls.push({y:y,a:i*2.39996,r:prof(y)*1.04,c:i%4,sz:(.026+R()*.014),ph:R()*TAU}); } })();
+    var NL=170; for(i=0;i<NL;i++){ f=i/NL; y=.07+f*.9; lights.push({f:f,y:y,a:f*TAU*8.5+R()*.25,r:prof(y)*1.02,ph:R()*TAU,k:R()<.14?'white':(R()<.12?'red':'warm'),sz:.8+R()*.6}); }
+    var NB=30; for(i=0;i<NB;i++){ f=(i+.5)/NB; y=.17+f*.8; balls.push({y:y,a:i*2.39996,r:prof(y)*1.04,c:i%4,sz:(.026+R()*.014),ph:R()*TAU}); } })();
   function size(){ var r=cv.getBoundingClientRect(); dpr=Math.min(window.devicePixelRatio||1, small?1.5:2); W=Math.max(1,r.width); H=Math.max(1,r.height); cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); if(!running) draw(performance.now()); }
   function starPath(cx,cy,ro,ri,rot){ ctx.beginPath(); for(var k=0;k<10;k++){ var r=k%2?ri:ro, a=rot+k*Math.PI/5-Math.PI/2; ctx[k?'lineTo':'moveTo'](cx+Math.cos(a)*r,cy+Math.sin(a)*r); } ctx.closePath(); }
   function bow(cx,cy,s,k){ if(k<=0) return; ctx.save(); ctx.translate(cx,cy); ctx.scale(s*k,s*k);
@@ -191,7 +194,7 @@ function Tree(cv,opt){
   size(); var rt; addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(size,160); });
   onVisible(cv,function(v){ visible=v; sync(); },.15);
   document.addEventListener('visibilitychange',sync);
-  if(opt.interactive){ cv.addEventListener('pointermove',function(e){ var r=cv.getBoundingClientRect(); spdT=.24+((e.clientX-r.left)/r.width-.5)*2.6; }); cv.addEventListener('pointerleave',function(){ spdT=.24; }); }
+  if(opt.interactive){ cv.addEventListener('pointermove',function(e){ var r=cv.getBoundingClientRect(); spdT=.24+((e.clientX-r.left)/r.width-.5)*2.6; }); ['pointerleave','pointerup','pointercancel'].forEach(function(ev){ cv.addEventListener(ev,function(){ spdT=.24; }); }); }
   return {draw:draw};
 }
 
@@ -223,7 +226,7 @@ if(home){ var scrim=home.querySelector('.hero-scrim'), night=el('div','xm-night'
   var done=false;
   function go(){ if(done) return; done=true; setTimeout(function(){ sparks.size();
     wraps.forEach(function(w,n){ w.classList.add('go'); var c=covers[n];
-      setTimeout(function(){ var fr=sp.getBoundingClientRect(), r=c.getBoundingClientRect(); sparks.burst(r.left-fr.left+r.width/2, r.top-fr.top+r.height*.44, small?12:22, small?.7:1); }, (c._i*.19+.72)*1000);
+      setTimeout(function(){ var fr=sp.getBoundingClientRect(), r=c.getBoundingClientRect(); sparks.burst(r.left-fr.left+r.width/2, r.top-fr.top+r.height*.44, 22, small?.8:1); }, (c._i*.19+.72)*1000);
       setTimeout(function(){ w.remove(); }, (c._i*.19+1.9)*1000); }); }, 1750); }
   if(fan.classList.contains('in')) go(); else { var mo=new MutationObserver(function(){ if(fan.classList.contains('in')){ mo.disconnect(); go(); } }); mo.observe(fan,{attributes:true,attributeFilter:['class']}); }
 })();
@@ -265,10 +268,10 @@ if(home){ var scrim=home.querySelector('.hero-scrim'), night=el('div','xm-night'
   Tree(sec.querySelector('.xb-tree'),{dense:true,interactive:true});
   var sparks=Sparks(sec.querySelector('.xb-spark'));
   var opened=false; onVisible(card,function(v){ if(!v||opened) return; opened=true; card.classList.add('in');
-    setTimeout(function(){ card.classList.add('open'); sparks.size(); var r=stage.getBoundingClientRect(), c=sec.querySelector('.xb-spark').getBoundingClientRect(), b=books.getBoundingClientRect(); sparks.burst(b.left-c.left+b.width/2, b.top-c.top+b.height*.45, small?26:46, 1.25); }, reduce?0:1500); },.3);
+    setTimeout(function(){ card.classList.add('open'); sparks.size(); var r=stage.getBoundingClientRect(), c=sec.querySelector('.xb-spark').getBoundingClientRect(), b=books.getBoundingClientRect(); sparks.burst(b.left-c.left+b.width/2, b.top-c.top+b.height*.45, 46, small?1:1.25); }, reduce?0:1500); },.3);
   // the stage tilts with the pointer, so the books read as objects
-  if(!reduce && matchMedia('(pointer:fine)').matches){ stage.addEventListener('pointermove',function(e){ var r=stage.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; books.style.setProperty('--ry',(-14+x*30)+'deg'); books.style.setProperty('--rx',(6-y*16)+'deg'); });
-    stage.addEventListener('pointerleave',function(){ books.style.removeProperty('--ry'); books.style.removeProperty('--rx'); }); }
+  if(!reduce){ stage.addEventListener('pointermove',function(e){ var r=stage.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; books.style.setProperty('--ry',(-14+x*30)+'deg'); books.style.setProperty('--rx',(6-y*16)+'deg'); });
+    ['pointerleave','pointerup','pointercancel'].forEach(function(ev){ stage.addEventListener(ev,function(){ books.style.removeProperty('--ry'); books.style.removeProperty('--rx'); }); }); }
 
   // split-flap countdown
   var units=[['d','يوم','days'],['h','ساعة','hours'],['m','دقيقة','min'],['s','ثانية','sec']], cards={}, cnt=document.getElementById('xbCount');

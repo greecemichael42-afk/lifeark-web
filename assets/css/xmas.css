@@ -98,7 +98,7 @@ html.xm-nosnow .xm-toggle{opacity:.45}
 @property --xa{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes xmOrbit{to{--xa:360deg}}
 
-.xb-stage{position:relative;aspect-ratio:1/1.02;perspective:1250px;min-height:300px}
+.xb-stage{touch-action:pan-y;position:relative;aspect-ratio:1/1.02;perspective:1250px;min-height:300px}
 .xb-glow{position:absolute;left:50%;top:54%;width:92%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,226,160,.42) 0,rgba(217,182,117,.16) 34%,transparent 66%);filter:blur(6px);animation:xmPulse 6s ease-in-out infinite}
 .xb-floor{position:absolute;left:12%;right:12%;bottom:4%;height:9%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.7) 0,transparent 70%);filter:blur(8px)}
 .xb-books{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,6deg)) rotateY(var(--ry,-14deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
@@ -190,7 +190,7 @@ html[dir="rtl"] .xb-count{justify-content:flex-end}
 /* ---------- the tree ---------- */
 .xm-tree{display:block;pointer-events:none}
 .xm-tree-hero{position:absolute;z-index:2;left:1%;--th:min(76vh,720px);top:calc(100vh - var(--th));top:calc(100svh - var(--th));width:min(28vw,420px);height:var(--th);opacity:0;animation:xmFadeIn 1.4s .3s ease forwards}
-@media(max-width:900px){.xm-tree-hero{left:50%;margin-left:-66px;width:132px;--th:164px;top:58px}}
+@media(max-width:900px){.xm-tree-hero{left:50%;margin-left:-80px;width:160px;--th:196px;top:54px}.hero .hero-inner{padding-top:max(clamp(120px,17vh,190px),176px)}}
 /* bundle stage: the tree stands behind, the two books lie under it as the gifts */
 .xb-tree{position:absolute;left:-6%;top:-8%;width:112%;height:96%;pointer-events:auto;cursor:ew-resize;touch-action:pan-y}
 .xb-stage .xb-books{inset:auto 0 0 0;height:50%}
