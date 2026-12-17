@@ -1,0 +1,203 @@
+/* =====================================================================
+   Life Ark — seasonal layer (Christmas 2026 → 7 Jan 2027)
+   Loaded only by the date-gated loader at the top of site.js, together
+   with assets/js/xmas.js. Everything here is additive: delete the loader
+   (or let the date pass) and the site is exactly as it was.
+   ===================================================================== */
+
+/* ---------- snow canvas (every hero) ---------- */
+.xm-snow{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
+.xm-snow.on{opacity:1}
+html.xm-nosnow .xm-snow{opacity:0!important}
+
+/* small snow on/off switch, bottom corner of the hero */
+.xm-toggle{position:absolute;z-index:8;bottom:18px;right:18px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(217,182,117,.4);background:rgba(7,14,26,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#F0CE8E;display:grid;place-items:center;cursor:pointer;padding:0;transition:border-color .3s,background .3s,transform .3s,opacity .3s;opacity:.8}
+.xm-toggle:hover{border-color:#F0CE8E;background:rgba(7,14,26,.8);transform:rotate(30deg);opacity:1}
+.xm-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+html.xm-nosnow .xm-toggle{opacity:.45}
+
+/* ---------- homepage hero: Christmas night + the star ---------- */
+.hero .xm-night,.hero .xm-tint{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;animation:xmFadeIn 2.6s .15s ease forwards}
+.hero .xm-night{background:linear-gradient(180deg,rgba(10,20,64,.86) 0%,rgba(18,36,92,.58) 46%,rgba(8,14,44,.74) 100%);mix-blend-mode:multiply}
+.hero .xm-tint{background:radial-gradient(120% 90% at 24% 12%,rgba(255,214,140,.0) 0,rgba(40,84,190,.55) 60%,rgba(22,50,140,.7) 100%);mix-blend-mode:color;--o:.46}
+@keyframes xmFadeIn{to{opacity:var(--o,1)}}
+
+.xm-starwrap{position:absolute;z-index:3;top:17%;left:19%;width:0;height:0;pointer-events:none;will-change:transform}
+.xm-star{position:absolute;left:0;top:0;width:0;height:0;transform:scale(0);animation:xmIgnite 2.2s .9s cubic-bezier(.2,.9,.2,1) forwards}
+@keyframes xmIgnite{0%{transform:scale(0) rotate(-30deg);filter:brightness(3)}45%{transform:scale(1.35) rotate(4deg);filter:brightness(1.8)}100%{transform:scale(1) rotate(0);filter:brightness(1)}}
+.xm-star i{position:absolute;left:0;top:0;display:block}
+.xm-star .halo{width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(circle,rgba(255,240,204,.62) 0,rgba(240,206,142,.26) 16%,rgba(160,190,255,.1) 38%,transparent 66%);mix-blend-mode:screen;animation:xmPulse 5.5s ease-in-out infinite}
+.xm-star .ray{width:3px;height:520px;margin:-260px 0 0 -1.5px;border-radius:3px;background:linear-gradient(180deg,transparent 0,rgba(255,236,196,.0) 8%,rgba(255,246,222,.95) 50%,rgba(255,236,196,.0) 92%,transparent 100%);filter:blur(.5px);mix-blend-mode:screen;transform-origin:50% 50%}
+.xm-star .r1{animation:xmRayA 4.2s ease-in-out infinite}
+.xm-star .r2{transform:rotate(90deg);height:360px;margin-top:-180px;animation:xmRayB 4.2s ease-in-out infinite}
+.xm-star .r3{transform:rotate(45deg);height:170px;margin-top:-85px;width:2px;opacity:.6;animation:xmRayC 3.1s ease-in-out infinite}
+.xm-star .r4{transform:rotate(-45deg);height:170px;margin-top:-85px;width:2px;opacity:.6;animation:xmRayC 3.1s 1.2s ease-in-out infinite}
+.xm-star .core{width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 14px 6px #fff6dc,0 0 46px 18px rgba(255,226,160,.85),0 0 120px 50px rgba(240,206,142,.38)}
+@keyframes xmPulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.12);opacity:1}}
+@keyframes xmRayA{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.14)}}
+@keyframes xmRayB{0%,100%{transform:rotate(90deg) scaleY(1)}50%{transform:rotate(90deg) scaleY(.84)}}
+@keyframes xmRayC{0%,100%{opacity:.25}50%{opacity:.75}}
+/* the long shaft of light the star throws down onto the water */
+.xm-shaft{position:absolute;left:-150px;top:0;width:300px;height:82vh;transform-origin:50% 0;transform:rotate(-16deg);background:linear-gradient(180deg,rgba(255,238,198,.34) 0,rgba(240,206,142,.13) 38%,transparent 82%);clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);filter:blur(14px);mix-blend-mode:screen;opacity:0;animation:xmShaft 9s 2.4s ease-in-out infinite}
+@keyframes xmShaft{0%,100%{opacity:.5;transform:rotate(-16deg)}50%{opacity:.95;transform:rotate(-13.5deg)}}
+@media(max-width:700px){
+  .xm-starwrap{top:15%;left:17%}
+  .xm-star .halo{width:340px;height:340px;margin:-170px 0 0 -170px}
+  .xm-star .ray{height:300px;margin-top:-150px}
+  .xm-star .r2{height:210px;margin-top:-105px}
+  .xm-star .r3,.xm-star .r4{height:110px;margin-top:-55px}
+  .xm-shaft{width:200px;left:-100px}
+}
+
+/* ---------- books hero: the covers arrive as wrapped gifts and untie themselves ---------- */
+.xm-wrap{position:absolute;inset:0;z-index:5;pointer-events:none;perspective:520px;border-radius:inherit}
+.xm-wrap i{position:absolute;display:block}
+.xm-wrap .door{top:0;bottom:0;width:50.5%;background-size:200% 100%;backface-visibility:hidden;box-shadow:inset 0 0 22px rgba(0,0,0,.45)}
+.xm-wrap .door.l{left:0;background-position:0 0;transform-origin:0 50%}
+.xm-wrap .door.r{right:0;background-position:100% 0;transform-origin:100% 50%}
+/* paper A: night navy with gold stars · paper B: deep wine with a gold pinstripe */
+.xm-wrap.pa .door{background-color:#0c1c3a;background-image:radial-gradient(circle at 50% 50%,rgba(240,206,142,.95) 0 1.1px,transparent 1.6px),radial-gradient(circle at 50% 50%,rgba(240,206,142,.5) 0 .8px,transparent 1.3px),linear-gradient(115deg,rgba(255,255,255,.1) 0,transparent 38%,rgba(255,255,255,.07) 62%,transparent 100%);background-size:17px 19px,11px 13px,200% 100%;background-position:3px 4px,8px 11px,0 0}
+.xm-wrap.pa .door.r{background-position:3px 4px,8px 11px,100% 0}
+.xm-wrap.pb .door{background-color:#4a0f1c;background-image:repeating-linear-gradient(135deg,rgba(240,206,142,.5) 0 1px,transparent 1px 9px),linear-gradient(115deg,rgba(255,255,255,.12) 0,transparent 40%,rgba(255,255,255,.06) 64%,transparent 100%);background-size:auto,200% 100%}
+.xm-wrap .rib{background:linear-gradient(90deg,#8a6a26 0,#f6dfa6 28%,#d9b675 52%,#fff1c9 68%,#a8822f 100%);box-shadow:0 0 10px rgba(0,0,0,.5)}
+.xm-wrap .rib.v{left:50%;top:0;bottom:0;width:15%;margin-left:-7.5%;transform-origin:50% 0}
+.xm-wrap .rib.h{top:38%;left:0;right:0;height:10.6%;background:linear-gradient(180deg,#8a6a26 0,#f6dfa6 28%,#d9b675 52%,#fff1c9 68%,#a8822f 100%);transform-origin:0 50%}
+.xm-wrap .bow{left:50%;top:43.3%;width:0;height:0}
+.xm-wrap .bow::before,.xm-wrap .bow::after{content:"";position:absolute;top:-17px;width:27px;height:21px;border:5px solid #e9cd8c;border-radius:60% 60% 46% 46%;box-shadow:0 2px 6px rgba(0,0,0,.55),inset 0 0 0 1px rgba(138,106,38,.6);background:rgba(120,90,30,.35)}
+.xm-wrap .bow::before{right:-2px;transform:rotate(-24deg);transform-origin:100% 100%}
+.xm-wrap .bow::after{left:-2px;transform:rotate(24deg);transform-origin:0 100%}
+.xm-wrap .knot{left:50%;top:43.3%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:4px;background:linear-gradient(135deg,#fff1c9,#b6913f);box-shadow:0 2px 5px rgba(0,0,0,.6)}
+.xm-wrap .flash{inset:0;background:radial-gradient(circle at 50% 44%,rgba(255,244,214,.95) 0,rgba(240,206,142,.5) 28%,transparent 62%);opacity:0;mix-blend-mode:screen}
+/* the untying — started by JS adding .go, each card with its own --xd delay */
+.xm-wrap.go .bow,.xm-wrap.go .knot{animation:xmBow .5s var(--xd) cubic-bezier(.5,-.4,.7,1) forwards}
+.xm-wrap.go .rib.v{animation:xmRibV .42s calc(var(--xd) + .28s) cubic-bezier(.6,0,.9,.4) forwards}
+.xm-wrap.go .rib.h{animation:xmRibH .42s calc(var(--xd) + .28s) cubic-bezier(.6,0,.9,.4) forwards}
+.xm-wrap.go .door.l{animation:xmDoorL .95s calc(var(--xd) + .6s) cubic-bezier(.5,0,.2,1) forwards}
+.xm-wrap.go .door.r{animation:xmDoorR .95s calc(var(--xd) + .6s) cubic-bezier(.5,0,.2,1) forwards}
+.xm-wrap.go .flash{animation:xmFlash 1.1s calc(var(--xd) + .62s) ease-out forwards}
+@keyframes xmBow{40%{transform:scale(1.35) rotate(-8deg);opacity:1}100%{transform:scale(0) rotate(40deg) translateY(-30px);opacity:0}}
+@keyframes xmRibV{to{transform:scaleY(0);opacity:.4}}
+@keyframes xmRibH{to{transform:scaleX(0);opacity:.4}}
+@keyframes xmDoorL{70%{opacity:1}100%{transform:rotateY(-112deg);opacity:0}}
+@keyframes xmDoorR{70%{opacity:1}100%{transform:rotateY(112deg);opacity:0}}
+@keyframes xmFlash{0%{opacity:0}22%{opacity:1}100%{opacity:0}}
+.xm-sparks{position:absolute;left:-60px;top:-80px;width:calc(100% + 120px);height:calc(100% + 160px);z-index:80;pointer-events:none}
+
+/* gold light that slides across every cover, forever */
+.xm-sheen{position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;background:linear-gradient(108deg,transparent 38%,rgba(255,238,196,.0) 42%,rgba(255,243,214,.62) 50%,rgba(255,238,196,.0) 58%,transparent 62%);background-size:320% 100%;background-position:130% 0;mix-blend-mode:screen;animation:xmSheen 7.5s calc(3.6s + var(--i,0)*.42s) cubic-bezier(.4,0,.2,1) infinite}
+@keyframes xmSheen{0%{background-position:130% 0}26%,100%{background-position:-30% 0}}
+.book-cover .xm-sheen{animation-duration:9s;animation-delay:1.5s}
+
+/* ---------- the Christmas bundle (books.html, injected first) ---------- */
+.xm-bundle-sec{position:relative;overflow:hidden;padding:clamp(56px,8vw,96px) 0 clamp(40px,6vw,70px);background:radial-gradient(80% 70% at 22% 40%,rgba(217,182,117,.17),transparent 62%),radial-gradient(60% 60% at 88% 10%,rgba(74,15,28,.5),transparent 70%),linear-gradient(180deg,#070E1A,#0b1730 55%,#0A1628)}
+.xm-bundle-sec .xm-snow{z-index:1}
+.xm-bundle{position:relative;z-index:2;display:grid;grid-template-columns:.92fr 1fr;gap:clamp(26px,4vw,60px);align-items:center;padding:clamp(24px,3.4vw,46px);border-radius:28px;background:linear-gradient(155deg,rgba(40,66,104,.5),rgba(11,23,40,.42));border:1px solid rgba(217,182,117,.36);box-shadow:0 40px 90px -40px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.03),inset 0 1px 0 rgba(255,255,255,.08);opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.xm-bundle.in{opacity:1;transform:none}
+/* a ribbon of light running round the card's border */
+.xm-bundle::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--xa,0deg),transparent 0 62%,rgba(255,240,200,.95) 74%,rgba(217,182,117,.5) 80%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none;animation:xmOrbit 7s linear infinite}
+@property --xa{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes xmOrbit{to{--xa:360deg}}
+
+.xb-stage{position:relative;aspect-ratio:1/1.02;perspective:1250px;min-height:300px}
+.xb-glow{position:absolute;left:50%;top:54%;width:92%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,226,160,.42) 0,rgba(217,182,117,.16) 34%,transparent 66%);filter:blur(6px);animation:xmPulse 6s ease-in-out infinite}
+.xb-floor{position:absolute;left:12%;right:12%;bottom:4%;height:9%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.7) 0,transparent 70%);filter:blur(8px)}
+.xb-books{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,6deg)) rotateY(var(--ry,-14deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.xb-bk{position:absolute;left:50%;top:50%;width:46%;aspect-ratio:620/877;margin:-32.5% 0 0 -23%;transform-style:preserve-3d;transition:transform 1.5s cubic-bezier(.3,1.3,.4,1);will-change:transform}
+.xb-bk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:3px 9px 9px 3px;box-shadow:0 34px 60px -22px rgba(0,0,0,.9),inset 0 0 0 1px rgba(217,182,117,.3);backface-visibility:hidden}
+/* thickness: the spine and the block of pages, so the books read as objects */
+.xb-bk .sp{position:absolute;left:0;top:0;bottom:0;width:26px;transform-origin:0 50%;transform:rotateY(90deg);background:linear-gradient(90deg,#05080f,#1a2742 45%,#0b1220);border-radius:2px;box-shadow:inset 0 0 0 1px rgba(217,182,117,.22)}
+.xb-bk .pg{position:absolute;right:0;top:1.2%;bottom:1.2%;width:24px;transform-origin:100% 50%;transform:rotateY(-90deg);background:repeating-linear-gradient(90deg,#e9e2d0 0 1px,#bdb49b 1px 2px)}
+.xb-bk .bk{position:absolute;inset:0;transform:translateZ(-26px);background:#0a1220;border-radius:3px 9px 9px 3px;box-shadow:0 30px 50px -18px rgba(0,0,0,.9)}
+.xb-bk .xm-sheen{border-radius:3px 9px 9px 3px;--i:0}
+.xb-bk.b1{transform:translate3d(4%,3%,-30px) rotateZ(-5deg)}
+.xb-bk.b2{transform:translate3d(-3%,-2%,10px) rotateZ(3deg)}
+.xm-bundle.open .xb-bk.b1{transform:translate3d(31%,2%,-40px) rotateY(-24deg) rotateZ(4deg);animation:xmFloatA 7s 1.6s ease-in-out infinite}
+.xm-bundle.open .xb-bk.b2{transform:translate3d(-29%,-1%,40px) rotateY(20deg) rotateZ(-4deg);animation:xmFloatB 7s 1.6s ease-in-out infinite}
+@keyframes xmFloatA{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes xmFloatB{0%,100%{translate:0 -7px}50%{translate:0 4px}}
+/* the ribbon that holds the two together until the card scrolls into view */
+.xb-tie{position:absolute;left:50%;top:50%;width:52%;aspect-ratio:620/877;margin:-36.5% 0 0 -26%;transform:translateZ(46px);pointer-events:none}
+.xb-tie i{position:absolute;display:block}
+.xb-tie .v{left:50%;top:-3%;bottom:-3%;width:12%;margin-left:-6%;background:linear-gradient(90deg,#8a6a26 0,#f6dfa6 28%,#d9b675 52%,#fff1c9 68%,#a8822f 100%);box-shadow:0 6px 16px rgba(0,0,0,.6);transform-origin:50% 0;transition:transform .55s .35s cubic-bezier(.6,0,.9,.4),opacity .3s .8s}
+.xb-tie .h{top:40%;left:-4%;right:-4%;height:8.6%;background:linear-gradient(180deg,#8a6a26 0,#f6dfa6 28%,#d9b675 52%,#fff1c9 68%,#a8822f 100%);box-shadow:0 6px 16px rgba(0,0,0,.6);transform-origin:0 50%;transition:transform .55s .35s cubic-bezier(.6,0,.9,.4),opacity .3s .8s}
+.xb-tie .bow{left:50%;top:44.3%;width:0;height:0;transition:transform .5s cubic-bezier(.5,-.6,.7,1),opacity .45s .1s}
+.xb-tie .bow::before,.xb-tie .bow::after{content:"";position:absolute;top:-34px;width:58px;height:42px;border:9px solid #e9cd8c;border-radius:60% 60% 46% 46%;box-shadow:0 5px 14px rgba(0,0,0,.6),inset 0 0 0 1px rgba(138,106,38,.6);background:rgba(120,90,30,.3)}
+.xb-tie .bow::before{right:-3px;transform:rotate(-24deg);transform-origin:100% 100%}
+.xb-tie .bow::after{left:-3px;transform:rotate(24deg);transform-origin:0 100%}
+.xb-tie .knot{left:50%;top:44.3%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:7px;background:linear-gradient(135deg,#fff1c9,#b6913f);box-shadow:0 4px 10px rgba(0,0,0,.6);transition:transform .5s cubic-bezier(.5,-.6,.7,1),opacity .45s .1s}
+.xm-bundle.open .xb-tie .bow,.xm-bundle.open .xb-tie .knot{transform:scale(0) translateY(-46px) rotate(50deg);opacity:0}
+.xm-bundle.open .xb-tie .v{transform:scaleY(0);opacity:0}
+.xm-bundle.open .xb-tie .h{transform:scaleX(0);opacity:0}
+.xb-spark{position:absolute;inset:-12%;width:124%;height:124%;pointer-events:none;z-index:5}
+
+.xb-info .pt{display:inline-flex;align-items:center;gap:8px;font-size:.86rem;font-weight:700;color:#1a1408;background:linear-gradient(135deg,#F0CE8E,#D9B675);padding:6px 14px;border-radius:999px;margin-bottom:16px;box-shadow:0 10px 24px -10px rgba(217,182,117,.7)}
+.xb-info .pt svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.xb-info h3{font-family:var(--ar-display,inherit);font-size:clamp(1.5rem,2.9vw,2.15rem);line-height:1.5;color:#E8EEF6;margin:0 0 8px}
+.xb-info .sub{color:#F0CE8E;font-weight:600;margin:0 0 16px;line-height:1.9}
+.xb-info ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:9px}
+.xb-info li{display:flex;gap:10px;align-items:flex-start;color:#A9B8CC;line-height:1.8}
+.xb-info li svg{flex:0 0 18px;width:18px;height:18px;margin-top:6px;fill:none;stroke:#D9B675;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.xb-price{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.xb-price s{color:#6E809A;font-size:1.15rem;text-decoration-thickness:1.5px;text-decoration-color:rgba(224,137,79,.9)}
+.xb-price b{font-size:2.5rem;font-weight:900;line-height:1.2;background:linear-gradient(180deg,#fff 0,#F0CE8E 50%,#B6913F 120%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.xb-draft{display:inline-block;font-size:.74rem;color:#e0a36f;border:1px dashed rgba(224,137,79,.6);border-radius:6px;padding:2px 8px;margin-bottom:16px}
+.xb-buy{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.xb-buy .btn{cursor:pointer}
+.xb-buy .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-inline-end:8px;vertical-align:-3px}
+
+/* split-flap countdown */
+.xb-count{display:flex;gap:10px;direction:ltr;justify-content:flex-start;margin-top:8px}
+html[dir="rtl"] .xb-count{justify-content:flex-end}
+.xb-until{color:#A9B8CC;font-size:.9rem;margin:14px 0 0}
+.fc{text-align:center}
+.fc em{display:block;font-style:normal;font-size:.74rem;color:#6E809A;margin-top:7px;letter-spacing:.02em}
+.fc-card{position:relative;width:64px;height:72px;perspective:320px;font:800 2.05rem/72px 'Cairo','Tajawal',system-ui,sans-serif;color:#F0CE8E;font-variant-numeric:tabular-nums;direction:ltr}
+.fc-card span{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:linear-gradient(180deg,#16243f,#0d1a31);backface-visibility:hidden;text-align:center;border:1px solid rgba(217,182,117,.22)}
+.fc-card .t,.fc-card .ft{top:0;border-radius:10px 10px 0 0;border-bottom:1px solid rgba(0,0,0,.65);line-height:72px}
+.fc-card .b,.fc-card .fb{bottom:0;border-radius:0 0 10px 10px;border-top:0;line-height:0;background:linear-gradient(180deg,#0f1c35,#182a4b)}
+.fc-card .ft{transform-origin:50% 100%;z-index:2}
+.fc-card .fb{transform-origin:50% 0;transform:rotateX(90deg);z-index:2}
+.fc-card.flip .ft{animation:xmFlipT .3s ease-in forwards}
+.fc-card.flip .fb{animation:xmFlipB .3s .3s ease-out forwards}
+@keyframes xmFlipT{to{transform:rotateX(-90deg)}}
+@keyframes xmFlipB{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
+.fc-card::after{content:"";position:absolute;inset:0;border-radius:10px;box-shadow:0 16px 28px -14px rgba(0,0,0,.9);pointer-events:none}
+.fc-sep{align-self:flex-start;line-height:72px;font-size:1.5rem;font-weight:800;color:rgba(217,182,117,.55)}
+
+.subnav a.xm-pill{border-color:#D9B675;color:#1a1408;background:linear-gradient(135deg,#F0CE8E,#D9B675);font-weight:700}
+.subnav a.xm-pill:hover{color:#1a1408;background:linear-gradient(135deg,#fff1c9,#F0CE8E)}
+
+/* gift fields + preview notice inside the order modal */
+.xm-giftfields{display:grid;gap:14px;padding:16px;border-radius:14px;border:1px dashed rgba(217,182,117,.5);background:rgba(217,182,117,.06)}
+.xm-giftfields .gh{color:#F0CE8E;font-weight:700;font-size:.95rem}
+.xm-preview-note{margin-top:12px;padding:10px 14px;border-radius:10px;background:rgba(224,137,79,.12);border:1px solid rgba(224,137,79,.5);color:#f0c7a4;font-size:.9rem;line-height:1.8}
+
+@media(max-width:860px){
+  .xm-bundle{grid-template-columns:1fr;text-align:start}
+  .xb-stage{max-width:360px;width:100%;margin:0 auto}
+  .fc-card{width:54px;height:62px;font-size:1.7rem;line-height:62px}
+  .fc-card .t,.fc-card .ft{line-height:62px}
+  .fc-sep{line-height:62px}
+  .xb-count{gap:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .xm-snow,.xm-shaft,.xm-sheen,.xm-wrap{display:none!important}
+  .xm-star,.hero .xm-night,.hero .xm-tint{animation:none;transform:none;opacity:var(--o,1)}
+  .xm-star i,.xb-glow,.xm-bundle::before,.xm-bundle.open .xb-bk{animation:none!important}
+  .fc-card.flip .ft,.fc-card.flip .fb{animation:none}
+}
+
+/* ---------- the tree ---------- */
+.xm-tree{display:block;pointer-events:none}
+.xm-tree-hero{position:absolute;z-index:2;left:1%;--th:min(76vh,720px);top:calc(100vh - var(--th));top:calc(100svh - var(--th));width:min(28vw,420px);height:var(--th);opacity:0;animation:xmFadeIn 1.4s .3s ease forwards}
+@media(max-width:900px){.xm-tree-hero{left:50%;margin-left:-66px;width:132px;--th:164px;top:58px}}
+/* bundle stage: the tree stands behind, the two books lie under it as the gifts */
+.xb-tree{position:absolute;left:-6%;top:-8%;width:112%;height:96%;pointer-events:auto;cursor:ew-resize;touch-action:pan-y}
+.xb-stage .xb-books{inset:auto 0 0 0;height:50%}
+.xb-stage .xb-bk{width:27%;margin:-19% 0 0 -13.5%}
+.xb-stage .xb-tie{width:31%;margin:-22% 0 0 -15.5%}
+.xb-stage .xb-bk .sp{width:18px}.xb-stage .xb-bk .pg{width:16px}.xb-stage .xb-bk .bk{transform:translateZ(-18px)}
+.xm-bundle.open .xb-stage .xb-bk.b1{transform:translate3d(96%,6%,30px) rotateY(-26deg) rotateZ(5deg)}
+.xm-bundle.open .xb-stage .xb-bk.b2{transform:translate3d(-96%,4%,50px) rotateY(24deg) rotateZ(-5deg)}
+.xb-stage .xb-tie .bow::before,.xb-stage .xb-tie .bow::after{top:-22px;width:38px;height:28px;border-width:6px}
+.xb-stage .xb-tie .knot{width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:5px}
