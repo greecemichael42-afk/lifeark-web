@@ -253,13 +253,13 @@ if(home){ var scrim=home.querySelector('.hero-scrim'), night=el('div','xm-night'
       '<ul>'+
         '<li>'+CHECK+'<span><span class="lead-ar">٢٢ فصلًا — ٩١١ صفحة</span><span class="lead-en">22 chapters — 911 pages</span></span></li>'+
         '<li>'+CHECK+'<span><span class="lead-ar">نسختان PDF تصلان على إيميلك بعد تأكيد الدفع</span><span class="lead-en">Two PDFs emailed to you once payment is confirmed</span></span></li>'+
-        '<li>'+CHECK+'<span><span class="lead-ar">ويمكن إرسالهما هدية باسمك إلى إيميل شخص آخر</span><span class="lead-en">Or send them as a gift, in your name, to someone else&rsquo;s email</span></span></li>'+
+        (GIFT_WIRED?'<li>'+CHECK+'<span><span class="lead-ar">ويمكن إرسالهما هدية باسمك إلى إيميل شخص آخر</span><span class="lead-en">Or send them as a gift, in your name, to someone else&rsquo;s email</span></span></li>':'')+
       '</ul>'+
       '<div class="xb-price"><s><span class="lead-ar">600 ج.م</span><span class="lead-en">600 EGP</span></s><b><span class="lead-ar">500 ج.م</span><span class="lead-en">500 EGP</span></b></div>'+
       '<div class="xb-count" id="xbCount"></div>'+
       '<p class="xb-until"><span class="lead-ar">ينتهي العرض مع نهاية يوم ٧ يناير</span><span class="lead-en">The offer ends at the close of 7 January</span></p>'+
       '<div class="xb-buy"><button type="button" class="btn btn-gold" data-xb="buy"><span class="lead-ar">اطلب الكتابين</span><span class="lead-en">Order Both Books</span></button>'+
-      '<button type="button" class="btn btn-ghost" data-xb="gift">'+GIFT+'<span class="lead-ar">أرسلهما هدية</span><span class="lead-en">Send as a Gift</span></button></div>'+
+      (GIFT_WIRED?'<button type="button" class="btn btn-ghost" data-xb="gift">'+GIFT+'<span class="lead-ar">أرسلهما هدية</span><span class="lead-en">Send as a Gift</span></button>':'')+'</div>'+
     '</div></div></div>';
   first.parentNode.insertBefore(sec,first);
   var nav=document.querySelector('.subnav .wrap'); if(nav){ var pill=el('a','xm-pill','<span class="lead-ar">عرض العيد</span><span class="lead-en">Christmas Offer</span>'); pill.href='#bundle'; nav.insertBefore(pill,nav.firstChild); }
