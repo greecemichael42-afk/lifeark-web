@@ -334,7 +334,7 @@ if(home){ var scrim=home.querySelector('.hero-scrim'), night=el('div','xm-night'
   function wireY(x){ var u=((x%SWAG)+SWAG)%SWAG/SWAG; return 3+SAG*4*u*(1-u); }
   function size(){ dpr=Math.min(window.devicePixelRatio||1,2); W=innerWidth; cv.width=W*dpr; cv.height=H*dpr; cv.style.height=H+'px'; ctx.setTransform(dpr,0,0,dpr,0,0);
     var n=Math.floor(W/STEP), off=(W-n*STEP)/2+STEP/2, old=B; B=[]; for(var i=0;i<n;i++){ var o=old[i]||{a:0,w:0,f:0}; B.push({x:off+i*STEP,a:o.a,w:o.w,f:o.f,c:i%COLS.length,ph:i*.83}); } }
-  var px=-999, py=-999, pvx=0, lastPX=null, sc=0, lastY=scrollY;
+  var px=-999, py=-999, pvx=0, lastPX=null, sc=0, lastY=scrollY, sub=document.querySelector('.subnav');
   addEventListener('pointermove',function(e){ if(lastPX!=null) pvx=pvx*.5+(e.clientX-lastPX)*.5; lastPX=e.clientX; px=e.clientX; py=e.clientY; },{passive:true});
   addEventListener('touchmove',function(e){ var t=e.touches[0]; if(!t) return; if(lastPX!=null) pvx=pvx*.5+(t.clientX-lastPX)*.5; lastPX=t.clientX; px=t.clientX; py=t.clientY; },{passive:true});
   addEventListener('touchend',function(){ lastPX=null; px=py=-999; },{passive:true});
@@ -356,7 +356,7 @@ if(home){ var scrim=home.querySelector('.hero-scrim'), night=el('div','xm-night'
       ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(0,LEN+RAD,RAD*.78,RAD*1.12,0,0,TAU); ctx.fill(); ctx.restore();
       ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=Math.min(1,.18+.62*br); var gs=RAD*(5.2+2.2*br); ctx.drawImage(GL[b.c],bx-gs/2,by-gs/2,gs,gs); ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over'; } }
   function frame(t){ if(!running) return; requestAnimationFrame(frame); var dt=Math.min(.05,(t-last)/1000||0); last=t;
-    var r=hdr.getBoundingClientRect(); var nt=Math.max(0,Math.round(r.bottom)-1); if(nt!==top){ top=nt; cv.style.transform='translateY('+top+'px)'; }
+    var r=hdr.getBoundingClientRect(); var nt=Math.max(0,Math.round(r.bottom)-1); if(sub){ var sr=sub.getBoundingClientRect(); if(sr.top<=nt+6 && sr.bottom>nt) nt=Math.round(sr.bottom)-1; } if(nt!==top){ top=nt; cv.style.transform='translateY('+top+'px)'; }
     var kick=Math.max(-60,Math.min(60,sc)); sc=0; pvx*=.86;
     for(var i=0;i<B.length;i++){ var b=B[i]; var drive=kick*.05*(.6+.4*Math.sin(b.ph*3));
       var dx=b.x-px, dy=(wireY(b.x)+LEN+top)-py; if(dx*dx+dy*dy<3600) drive+=Math.max(-14,Math.min(14,pvx*.5))*(1-Math.sqrt(dx*dx+dy*dy)/60);
@@ -522,5 +522,102 @@ function giftCard(g,form){
     ['pointerleave','pointerup','pointercancel'].forEach(function(ev){ st.addEventListener(ev,function(){ card.style.removeProperty('--ry'); card.style.removeProperty('--rx'); }); }); }
   setTimeout(function(){ card.classList.add('in'); },30);
 }
+
+/* =====================================================================
+   9) SNOW THAT SETTLES on cards. It builds up slowly along the top edge of
+   each card while it is on screen; a hover or a touch knocks it off and it
+   falls down the card, then starts to gather again.
+   ===================================================================== */
+(function(){ var SEL='.world,.svc-card,.art-card,.ep,.prog-card,.pros-card';
+  var cards=[].slice.call(document.querySelectorAll(SEL)).filter(function(c){ return !c.closest('.modal,[role=dialog]'); }); if(!cards.length) return;
+  var PAD=18, CAPH=32, MAXH=small?10:14, dpr=Math.min(window.devicePixelRatio||1,2), caps=[];
+  function pagePos(n){ var x=0,y=0; while(n){ x+=n.offsetLeft; y+=n.offsetTop; n=n.offsetParent; } return {x:x,y:y}; }
+  cards.forEach(function(card){ var cv=el('canvas','xm-cap'); cv.setAttribute('aria-hidden','true'); document.body.appendChild(cv);
+    var ctx=cv.getContext('2d'), W=0, g=reduce?1:0, shown=-1, prof=[], vis=false, hold=false, ph=[R()*TAU,R()*TAU,R()*TAU], o={card:card};
+    function build(){ var n=Math.ceil(W/5)+1, rad=Math.min(40,parseFloat(getComputedStyle(card).borderTopLeftRadius)||12); prof=[];
+      for(var i=0;i<n;i++){ var x=i*5, e=Math.min(1,Math.min(x,W-x)/(rad*1.5+6)); e=e*e*(3-2*e); var nz=.62+.2*Math.sin(x*.045+ph[0])+.12*Math.sin(x*.11+ph[1])+.06*Math.sin(x*.27+ph[2]); prof.push(MAXH*nz*e); } }
+    function draw(){ ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,CAPH); shown=g; if(g<=.02 || !prof.length) return; var n=prof.length, k=Math.min(1,g);
+      ctx.beginPath(); ctx.moveTo(0,PAD+1); for(var i=0;i<n;i++){ var x=Math.min(W,i*5), y=PAD-prof[i]*k; if(i===0) ctx.lineTo(x,y); else { var px=Math.min(W,(i-1)*5), py=PAD-prof[i-1]*k; ctx.quadraticCurveTo(px,py,(px+x)/2,(py+y)/2); } }
+      ctx.lineTo(W,PAD+1); for(i=n-1;i>=0;i--){ x=Math.min(W,i*5); ctx.lineTo(x,PAD+1+Math.max(0,Math.sin(x*.09+ph[1]))*2.2*k*(prof[i]/MAXH)); } ctx.closePath();
+      var gr=ctx.createLinearGradient(0,PAD-MAXH,0,PAD+3); gr.addColorStop(0,'rgba(255,255,255,.98)'); gr.addColorStop(.6,'rgba(236,243,252,.96)'); gr.addColorStop(1,'rgba(176,198,226,.9)'); ctx.fillStyle=gr; ctx.shadowColor='rgba(200,225,255,.35)'; ctx.shadowBlur=6; ctx.fill(); ctx.shadowBlur=0;
+      ctx.fillStyle='rgba(255,255,255,.9)'; for(i=3;i<n-3;i+=7){ ctx.fillRect(i*5+((i*13)%4),PAD-prof[i]*k*.6,1,1); } }
+    function place(){ var w=card.offsetWidth, h=card.offsetHeight; if(w<60 || h<40 || !card.offsetParent){ cv.style.display='none'; return; } var p=pagePos(card);
+      if(p.x<-2 || p.x+w>document.documentElement.clientWidth+2){ cv.style.display='none'; return; }
+      cv.style.display=''; cv.style.left=p.x+'px'; cv.style.top=(p.y-PAD)+'px'; if(w!==W){ W=w; cv.style.width=W+'px'; cv.style.height=CAPH+'px'; cv.width=Math.round(W*dpr); cv.height=CAPH*dpr; build(); } draw(); o.x=p.x; o.y=p.y; o.h=h; }
+    function fall(){ if(reduce || g<.18 || !prof.length) return; var k=Math.min(1,g), P=[]; for(var i=0;i<prof.length;i++){ var hh=prof[i]*k; if(hh<1.2) continue; var c=1+(hh>6?1:0)+(R()<.3?1:0); for(var j=0;j<c;j++) P.push({x:i*5+(R()-.5)*5,y:PAD-R()*hh,vx:(R()-.5)*46,vy:-R()*40,r:1.2+R()*2.6,d:R()*.22}); }
+      g=0; draw(); var FH=Math.min(o.h||200,300)+PAD+10, fc=el('canvas','xm-cap'); fc.style.left=o.x+'px'; fc.style.top=(o.y-PAD)+'px'; fc.style.width=W+'px'; fc.style.height=FH+'px'; fc.width=Math.round(W*dpr); fc.height=Math.round(FH*dpr); document.body.appendChild(fc);
+      var fx=fc.getContext('2d'), last=performance.now(), T=0; fx.setTransform(dpr,0,0,dpr,0,0);
+      (function step(t){ var dt=Math.min(.05,(t-last)/1000||0); last=t; T+=dt; fx.clearRect(0,0,W,FH); var alive=0; fx.fillStyle='#fff';
+        for(var i=0;i<P.length;i++){ var p=P[i]; if(T<p.d) { alive++; fx.globalAlpha=.95; fx.beginPath(); fx.arc(p.x,p.y,p.r,0,TAU); fx.fill(); continue; } p.vy+=620*dt; p.vx*=.99; p.x+=p.vx*dt; p.y+=p.vy*dt; if(p.y>FH+4) continue; alive++; fx.globalAlpha=Math.max(0,Math.min(.95,(FH-p.y)/70)); fx.beginPath(); fx.arc(p.x,p.y,p.r,0,TAU); fx.fill(); }
+        if(alive && T<3) requestAnimationFrame(step); else fc.remove(); })(last); }
+    card.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse'){ hold=true; fall(); } });
+    card.addEventListener('pointerleave',function(){ hold=false; });
+    card.addEventListener('touchstart',function(){ fall(); hold=true; setTimeout(function(){ hold=false; },1600); },{passive:true});
+    onVisible(card,function(v){ vis=v; if(v) place(); });
+    o.place=place; o.tick=function(dt){ if(!vis || hold || g>=1) return; g=Math.min(1,g+dt/15); if(g-shown>.03 || g>=1) draw(); };
+    caps.push(o); });
+  function placeAll(){ for(var i=0;i<caps.length;i++) caps[i].place(); }
+  var rq=0; function later(){ if(rq) return; rq=setTimeout(function(){ rq=0; placeAll(); },120); }
+  addEventListener('resize',later); addEventListener('load',later); if(window.ResizeObserver){ try{ new ResizeObserver(later).observe(document.body); }catch(_){} }
+  document.addEventListener('click',function(){ setTimeout(later,450); },true);
+  placeAll(); if(!reduce) setInterval(function(){ if(document.hidden) return; for(var i=0;i<caps.length;i++) caps[i].tick(.25); },250);
+})();
+
+/* =====================================================================
+   10) THE FIREPLACE — «في الصالة». A hearth in the corner of the salon:
+   living flames, embers, a garland and two stockings on the mantel, and a
+   warm flicker over the room. Touch it and it throws sparks.
+   ===================================================================== */
+(function(){ var hero=document.querySelector('.page-hero'); if(!hero || !document.querySelector('.salon-logo')) return;
+  var glowDiv=el('div','xm-fireglow'); glowDiv.setAttribute('aria-hidden','true'); var cv=el('canvas','xm-fire'); cv.setAttribute('aria-hidden','true');
+  var media=hero.querySelector('.ph-media'), ref=media?media.nextSibling:hero.firstChild; hero.insertBefore(glowDiv,ref); hero.insertBefore(cv,ref); if(matchMedia('(max-width:900px)').matches){ var hw=hero.querySelector('.wrap'); if(hw) hw.appendChild(cv); }
+  var ctx=cv.getContext('2d'), W=0, H=0, u=1, dpr=1, running=false, visible=false, last=0, T=0, FL=[], EM=[], heat=1, acc=0;
+  var S_R=glowSprite(64,[[0,'rgba(255,90,20,.55)'],[.5,'rgba(220,50,10,.22)'],[1,'rgba(200,40,0,0)']]), S_O=glowSprite(64,[[0,'rgba(255,170,50,.75)'],[.45,'rgba(255,120,20,.3)'],[1,'rgba(255,100,10,0)']]), S_Y=glowSprite(64,[[0,'rgba(255,248,210,.95)'],[.35,'rgba(255,214,110,.5)'],[1,'rgba(255,190,70,0)']]), S_E=glowSprite(24,[[0,'rgba(255,240,200,1)'],[.4,'rgba(255,160,60,.7)'],[1,'rgba(255,120,30,0)']]);
+  var BULB=[[255,72,60],[255,198,88],[66,214,124],[96,164,255]];
+  function size(){ var r=cv.getBoundingClientRect(); dpr=Math.min(window.devicePixelRatio||1,2); W=Math.max(1,r.width); H=Math.max(1,r.height); u=W/300; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  function arch(){ ctx.beginPath(); ctx.moveTo(64*u,252*u); ctx.lineTo(64*u,150*u); ctx.quadraticCurveTo(64*u,98*u,150*u,98*u); ctx.quadraticCurveTo(236*u,98*u,236*u,150*u); ctx.lineTo(236*u,252*u); ctx.closePath(); }
+  function stocking(x,y,sw){ ctx.save(); ctx.translate(x*u,y*u); ctx.rotate(sw); ctx.scale(u,u); ctx.strokeStyle='rgba(240,206,142,.8)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(0,-8); ctx.lineTo(0,0); ctx.stroke();
+    var g=ctx.createLinearGradient(-8,0,12,0); g.addColorStop(0,'#c9212a'); g.addColorStop(1,'#7c0f18'); ctx.fillStyle=g; ctx.beginPath(); ctx.moveTo(-7,4); ctx.lineTo(7,4); ctx.lineTo(7,24); ctx.quadraticCurveTo(8,30,16,31); ctx.quadraticCurveTo(22,33,20,39); ctx.quadraticCurveTo(18,43,6,42); ctx.quadraticCurveTo(-7,41,-7,30); ctx.closePath(); ctx.fill();
+    ctx.fillStyle='#f4f6fa'; ctx.beginPath(); ctx.roundRect?ctx.roundRect(-9,0,18,8,3):ctx.rect(-9,0,18,8); ctx.fill(); ctx.restore(); }
+  function draw(){ ctx.clearRect(0,0,W,H); var fl=.82+.12*Math.sin(T*9.1)+.06*Math.sin(T*23.7);
+    // floor glow
+    ctx.globalCompositeOperation='lighter'; var fg=ctx.createRadialGradient(150*u,256*u,0,150*u,256*u,170*u); fg.addColorStop(0,'rgba(255,140,50,'+(.30*fl*heat)+')'); fg.addColorStop(1,'rgba(255,120,30,0)'); ctx.fillStyle=fg; ctx.fillRect(0,170*u,W,H-170*u); ctx.globalCompositeOperation='source-over';
+    // surround
+    var sg=ctx.createLinearGradient(0,70*u,0,260*u); sg.addColorStop(0,'#4a3a33'); sg.addColorStop(1,'#1f1714'); ctx.fillStyle=sg; ctx.fillRect(26*u,72*u,248*u,188*u);
+    ctx.strokeStyle='rgba(0,0,0,.35)'; ctx.lineWidth=1; for(var row=0;row<8;row++){ var y=(84+row*23)*u; ctx.beginPath(); ctx.moveTo(26*u,y); ctx.lineTo(274*u,y); ctx.stroke(); for(var c=0;c<6;c++){ var x=(26+((row%2)?20:0)+c*46)*u; if(x<274*u){ ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x,y+23*u); ctx.stroke(); } } }
+    ctx.globalCompositeOperation='lighter'; var wg=ctx.createRadialGradient(150*u,200*u,30*u,150*u,200*u,170*u); wg.addColorStop(0,'rgba(255,150,60,'+(.34*fl*heat)+')'); wg.addColorStop(1,'rgba(255,120,40,0)'); ctx.fillStyle=wg; ctx.fillRect(26*u,72*u,248*u,188*u); ctx.globalCompositeOperation='source-over';
+    // firebox
+    ctx.save(); arch(); ctx.clip(); var bg=ctx.createLinearGradient(0,98*u,0,252*u); bg.addColorStop(0,'#050302'); bg.addColorStop(.7,'#1a0a04'); bg.addColorStop(1,'#3a1406'); ctx.fillStyle=bg; ctx.fillRect(60*u,96*u,180*u,160*u);
+    ctx.globalCompositeOperation='lighter';
+    for(var i=0;i<FL.length;i++){ var p=FL[i], k=p.l/p.m, s=p.s*(1-k*.72)*u; ctx.globalAlpha=Math.min(1,(1-k)*1.5)*.9; ctx.drawImage(k<.3?S_Y:(k<.62?S_O:S_R),p.x*u-s/2,p.y*u-s/2,s,s*1.25); }
+    ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
+    // logs
+    [[118,238,-.16],[182,238,.18],[150,228,.03]].forEach(function(L,n){ ctx.save(); ctx.translate(L[0]*u,L[1]*u); ctx.rotate(L[2]); var lg=ctx.createLinearGradient(0,-9*u,0,9*u); lg.addColorStop(0,'#6b3f1d'); lg.addColorStop(1,'#1d0e05'); ctx.fillStyle=lg; ctx.beginPath(); ctx.ellipse(0,0,(n==2?44:50)*u,8.5*u,0,0,TAU); ctx.fill(); ctx.fillStyle='rgba(255,120,30,'+(.35+.3*fl)+')'; ctx.beginPath(); ctx.ellipse(0,-3*u,34*u,2.4*u,0,0,TAU); ctx.fill(); ctx.restore(); });
+    ctx.restore();
+    ctx.strokeStyle='rgba(0,0,0,.6)'; ctx.lineWidth=4*u; arch(); ctx.stroke(); ctx.strokeStyle='rgba(255,170,80,'+(.35*fl)+')'; ctx.lineWidth=1.2*u; arch(); ctx.stroke();
+    // mantel shelf
+    var mg=ctx.createLinearGradient(0,54*u,0,76*u); mg.addColorStop(0,'#8a5a30'); mg.addColorStop(.5,'#5a3618'); mg.addColorStop(1,'#2a170a'); ctx.fillStyle=mg; ctx.fillRect(10*u,56*u,280*u,18*u); ctx.fillStyle='rgba(255,226,170,.45)'; ctx.fillRect(10*u,56*u,280*u,1.4*u); ctx.fillStyle='rgba(0,0,0,.45)'; ctx.fillRect(18*u,74*u,264*u,4*u);
+    // garland with lights
+    ctx.strokeStyle='#14462c'; ctx.lineWidth=7*u; ctx.lineCap='round'; ctx.beginPath(); for(var sgm=0;sgm<3;sgm++){ var x0=(22+sgm*86)*u, x1=(22+(sgm+1)*86)*u; ctx.moveTo(x0,60*u); ctx.quadraticCurveTo((x0+x1)/2,84*u,x1,60*u); } ctx.stroke();
+    ctx.strokeStyle='#1f6a40'; ctx.lineWidth=2.4*u; ctx.setLineDash([3*u,4*u]); ctx.beginPath(); for(sgm=0;sgm<3;sgm++){ x0=(22+sgm*86)*u; x1=(22+(sgm+1)*86)*u; ctx.moveTo(x0,59*u); ctx.quadraticCurveTo((x0+x1)/2,82*u,x1,59*u); } ctx.stroke(); ctx.setLineDash([]);
+    ctx.globalCompositeOperation='lighter'; for(i=0;i<12;i++){ var tt=(i+.5)/12, sx=22+tt*258, uu=(tt*3)%1, sy=60+24*2*uu*(1-uu)*1.0+2, col=BULB[i%4], b=.45+.55*Math.pow(.5+.5*Math.sin(T*2.2+i*1.7),2); ctx.fillStyle='rgba('+col.join(',')+','+b+')'; ctx.beginPath(); ctx.arc(sx*u,sy*u,2.2*u,0,TAU); ctx.fill(); ctx.globalAlpha=b*.5; ctx.drawImage(S_E,sx*u-7*u,sy*u-7*u,14*u,14*u); ctx.globalAlpha=1; } ctx.globalCompositeOperation='source-over';
+    stocking(92,80,Math.sin(T*1.3)*.05); stocking(208,80,Math.sin(T*1.1+1)*.05);
+    // embers in front
+    ctx.globalCompositeOperation='lighter'; for(i=0;i<EM.length;i++){ var e=EM[i], ek=e.l/e.m, es=e.s*u*(1-ek*.5); ctx.globalAlpha=1-ek; ctx.drawImage(S_E,e.x*u-es/2,e.y*u-es/2,es,es); } ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
+    glowDiv.style.opacity=(.55+.35*fl)*Math.min(1.3,heat); }
+  function spark(n,pow){ for(var i=0;i<n;i++) EM.push({x:110+R()*80,y:226-R()*16,vx:(R()-.5)*120*pow,vy:-(60+R()*190)*pow,l:0,m:.8+R()*1.4,s:5+R()*7,g:R()<.5}); }
+  function frame(t){ if(!running) return; requestAnimationFrame(frame); var dt=Math.min(.05,(t-last)/1000||0); last=t; T+=dt; heat+=(1-heat)*Math.min(1,dt*.8);
+    acc+=dt*(small?70:110)*heat; while(acc>1){ acc--; var c=R(); FL.push({x:104+R()*92,y:232-R()*8,vx:(R()-.5)*18,vy:-(60+R()*120)*(.8+.3*heat),l:0,m:.5+R()*.8,s:34+R()*40,ph:R()*TAU}); }
+    for(var i=FL.length-1;i>=0;i--){ var p=FL[i]; p.l+=dt; if(p.l>=p.m){ FL.splice(i,1); continue; } p.x+=(p.vx+Math.sin(T*6+p.ph)*16+(150-p.x)*.6)*dt; p.y+=p.vy*dt; }
+    if(R()<dt*2.2*heat) spark(1,.7);
+    for(i=EM.length-1;i>=0;i--){ var e=EM[i]; e.l+=dt; if(e.l>=e.m){ EM.splice(i,1); continue; } e.vy+=(e.g?120:-10)*dt; e.vx*=.985; e.x+=(e.vx+Math.sin(T*5+i)*10)*dt; e.y+=e.vy*dt; }
+    draw(); }
+  function wake(){ if(reduce){ for(var i=0;i<40;i++) FL.push({x:104+R()*92,y:232-R()*70,l:R()*.5,m:1,s:30+R()*34}); draw(); return; } if(!running && visible && !document.hidden){ running=true; last=performance.now(); requestAnimationFrame(frame); } }
+  function poke(){ heat=Math.min(2,heat+.7); spark(small?16:26,1.15); wake(); }
+  cv.addEventListener('pointerdown',poke); cv.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse') poke(); });
+  size(); addEventListener('resize',function(){ size(); if(reduce) draw(); });
+  onVisible(hero,function(v){ visible=v; if(v){ size(); wake(); } else running=false; });
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) running=false; else wake(); });
+})();
 
 })();
