@@ -140,7 +140,7 @@ html.xm-nosnow .xm-toggle{opacity:.45}
 .xb-price{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
 .xb-price s{color:#6E809A;font-size:1.15rem;text-decoration-thickness:1.5px;text-decoration-color:rgba(224,137,79,.9)}
 .xb-price b{font-size:2.5rem;font-weight:900;line-height:1.2;background:linear-gradient(180deg,#fff 0,#F0CE8E 50%,#B6913F 120%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.xb-draft{display:inline-block;font-size:.74rem;color:#e0a36f;border:1px dashed rgba(224,137,79,.6);border-radius:6px;padding:2px 8px;margin-bottom:16px}
+
 .xb-buy{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 .xb-buy .btn{cursor:pointer}
 .xb-buy .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-inline-end:8px;vertical-align:-3px}

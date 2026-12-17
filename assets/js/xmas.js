@@ -18,7 +18,8 @@ var snowOff=false; try{ snowOff=localStorage.getItem('lifeark-snow')==='off'; }c
 if(snowOff) root.classList.add('xm-nosnow');
 var R=Math.random, TAU=Math.PI*2;
 var END=Date.UTC(2027,0,7,21,59,59);           // 7 Jan 2027, 23:59:59 Cairo
-var BUNDLE_WIRED=false;                         // true once the price is set and the delivery key exists
+var GIFT_WIRED=false;                           // gift delivery (dedication email) needs a backend update first
+var ORDER_ENDPOINT='https://script.google.com/macros/s/AKfycbw9g6PGoRBuyK1nep1U45EoSBAI0ZUKjI2wXaTdV7Iv-7HWHz-tJNj_yWPSWD4ZBElg/exec'; // same book-delivery web app as site.js
 
 function el(tag,cls,html){ var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
 function onVisible(node,cb,th){ var io=new IntersectionObserver(function(es){ es.forEach(function(e){ cb(e.isIntersecting,e); }); },{threshold:th||0}); io.observe(node); return io; }
@@ -252,7 +253,6 @@ if(home){ var scrim=home.querySelector('.hero-scrim'), night=el('div','xm-night'
         '<li>'+CHECK+'<span><span class="lead-ar">ويمكن إرسالهما هدية باسمك إلى إيميل شخص آخر</span><span class="lead-en">Or send them as a gift, in your name, to someone else&rsquo;s email</span></span></li>'+
       '</ul>'+
       '<div class="xb-price"><s><span class="lead-ar">600 ج.م</span><span class="lead-en">600 EGP</span></s><b><span class="lead-ar">500 ج.م</span><span class="lead-en">500 EGP</span></b></div>'+
-      '<span class="xb-draft">سعر تجريبي للمعاينة — يحدده مايكل</span>'+
       '<div class="xb-count" id="xbCount"></div>'+
       '<p class="xb-until"><span class="lead-ar">ينتهي العرض مع نهاية يوم ٧ يناير</span><span class="lead-en">The offer ends at the close of 7 January</span></p>'+
       '<div class="xb-buy"><button type="button" class="btn btn-gold" data-xb="buy"><span class="lead-ar">اطلب الكتابين</span><span class="lead-en">Order Both Books</span></button>'+
@@ -286,7 +286,7 @@ if(home){ var scrim=home.querySelector('.hero-scrim'), night=el('div','xm-night'
   document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-order]'); if(b && !b.hasAttribute('data-xb-proxy')) clean(); },true);
   function open(kind){ var any=document.querySelector('[data-order]'); if(!any) return; any.setAttribute('data-xb-proxy',''); any.click(); any.removeAttribute('data-xb-proxy'); clean(); mode=kind;
     prod.value=NAME+(kind==='gift'?' · هدية / Gift':'');
-    if(feeAr) feeAr.textContent='حوّل قيمة الكتابين إلى:'; if(feeEn) feeEn.textContent='Transfer the price of both books to:';
+    if(feeAr) feeAr.textContent='حوّل قيمة الكتابين (500 ج.م) إلى:'; if(feeEn) feeEn.textContent='Transfer the price of both books (500 EGP) to:';
     if(kind==='gift'){ var g=el('div','xm-giftfields',
         '<div class="gh"><span class="lead-ar">بيانات الهدية</span><span class="lead-en">Gift details</span></div>'+
         '<div><label><span class="lead-ar">اسم من تُهدى إليه</span><span class="lead-en">Recipient&rsquo;s name</span></label><input type="text" name="gift_name" /></div>'+
@@ -295,7 +295,21 @@ if(home){ var scrim=home.querySelector('.hero-scrim'), night=el('div','xm-night'
       var notes=form.querySelector('textarea[name="notes"]'); var slot=notes?notes.closest('div'):null; form.insertBefore(g,slot||form.lastElementChild); }
     var card=modal.querySelector('.modal-card'); if(card) card.scrollTop=0; }
   sec.addEventListener('click',function(e){ var b=e.target.closest('[data-xb]'); if(b) open(b.getAttribute('data-xb')); });
-  document.addEventListener('submit',function(e){ if(e.target!==form || !mode || BUNDLE_WIRED) return; e.preventDefault(); e.stopImmediatePropagation();
-    if(!form.querySelector('.xm-preview-note')){ var n=el('div','xm-preview-note','نسخة معاينة: طلب الباندل والهدية لسه مش مفعّل — هيتفعّل بعد اعتماد السعر.'); form.appendChild(n); n.scrollIntoView({block:'center',behavior:'smooth'}); } },true);
+  // The bundle goes through the existing delivery backend as two orders (book one + book two), each with the
+  // same receipt, so Michael approves both and each book is emailed as usual. Nothing in the backend changes.
+  document.addEventListener('submit',function(e){ if(e.target!==form || !mode) return; e.preventDefault(); e.stopImmediatePropagation();
+    if(mode==='gift' && !GIFT_WIRED){ if(!form.querySelector('.xm-preview-note')){ var n=el('div','xm-preview-note','نسخة معاينة: إرسال الهدية لسه مش مفعّل.'); form.appendChild(n); n.scrollIntoView({block:'center',behavior:'smooth'}); } return; }
+    var f=form, name=(f.fullname.value||'').trim(), wa=(f.whatsapp.value||'').trim(), email=(f.email.value||'').trim();
+    var bad=function(x){ x.focus(); x.style.borderColor='#e0894f'; };
+    if(!name){ bad(f.fullname); return; } if(!wa){ bad(f.whatsapp); return; }
+    if(!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ bad(f.email); return; }
+    var rc=f.querySelector('input[type=file][name="payment_receipt"]'); if(!rc || !rc.files || !rc.files.length){ if(rc){ bad(rc); rc.scrollIntoView({block:'center'}); } return; }
+    var file=rc.files[0], ref=(f.reference.value||'').trim()||'—';
+    var send=function(b64){ ['relations-1','relations-2'].forEach(function(key,n){
+        var payload={ name:name, email:email, whatsapp:wa, book:key, method:f.method.value, reference:ref+' · باندل العيد (500 ج.م للكتابين) — '+(n+1)+' من 2', receipt:b64?{ name:file.name, type:file.type, dataBase64:b64 }:null };
+        try{ fetch(ORDER_ENDPOINT,{method:'POST',body:JSON.stringify(payload),mode:'no-cors'}).catch(function(){}); }catch(_){} });
+      var v=document.getElementById('orderView'), d=document.getElementById('orderDone'); if(v) v.style.display='none'; if(d) d.style.display='block'; var c=modal.querySelector('.modal-card'); if(c) c.scrollTop=0; clean(); };
+    var r=new FileReader(); r.onload=function(){ send(String(r.result).split(',')[1]||''); }; r.onerror=function(){ send(''); }; r.readAsDataURL(file);
+  },true);
 })();
 })();
