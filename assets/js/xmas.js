@@ -554,7 +554,13 @@ if(home){ var scrim=home.querySelector('.hero-scrim'), night=el('div','xm-night'
     'عاوز علاج يساعدك ترجع لحياتك، مش ياخد حياتك كلها.',
     'ما تفسده العلاقات القديمة تصلحه علاقات جديدة طيبة.',
     'لو حسيت إنك بتنسى، ارجع للورقة، ارجع للصفحة، ارجع لنفسك.',
-    'أعلم طريقتي في النجاة، وهي مسؤوليتي.'
+    'أعلم طريقتي في النجاة، وهي مسؤوليتي.',
+    'هل نريد له أن يعيش، أم أن يعود إلى الصورة التي نريدها؟',
+    'ماذا لو كان التعافي بالنسبة إلى بعض البشر انتقالًا إلى حياة لم يسبق لهم أن عاشوها، وليس عودةً إلى حياة فقدوها؟',
+    'ربما كانت أشد صور العودة مأساويةً هي أن يرجع الإنسان إلى من سلبه نفسه، لأنه لا يزال يعتقد أن أحدًا سواه لا يستطيع أن يعيدها إليه.',
+    'فقد تكون العودة محاولةً أخيرة لإجبار الماضي على أن يصبح جديرًا بالثمن الذي دفعه الإنسان من أجله.',
+    '«لا يمكن أن أكون قد خسرت كل ده علشان مفيش حاجة في الآخر. لازم الحكاية تنتهي بشكل تاني.»',
+    'إذا كانت المعاناة هي الشيء الوحيد الذي تعلمنا أن نتقاسمه، فهل نستطيع أن نتعلم كيف نعيش معًا دون أن يحتاج أحدنا إلى أن يتألم؟'
   ];
   var stage=el('div','xm-q','<canvas class="xm-q-sparks" aria-hidden="true"></canvas><div class="xm-q-flash" aria-hidden="true"></div>'+
     '<div class="xm-q-card" role="dialog" aria-live="polite" dir="rtl"><div class="xm-q-in">'+
@@ -572,7 +578,7 @@ if(home){ var scrim=home.querySelector('.hero-scrim'), night=el('div','xm-night'
     order=QUOTES.map(function(_,i){ return i; }); for(var i=order.length-1;i>0;i--){ var j=Math.floor(R()*(i+1)), t=order[i]; order[i]=order[j]; order[j]=t; } pos=0; }
   function nextQ(){ if(!order.length) loadOrder(); if(pos>=order.length){ var lastI=order[order.length-1]; order=[]; try{ localStorage.removeItem('lifeark-globe-q'); }catch(_){} loadOrder(); if(order[0]===lastI){ order.push(order.shift()); } }
     var q=order[pos++]; try{ localStorage.setItem('lifeark-globe-q',JSON.stringify({o:order,p:pos})); }catch(_){} return q; }
-  function showCard(){ curQ=nextQ(); qText.textContent=QUOTES[curQ]; qNo.textContent=arNum(curQ+1)+' / '+arNum(QUOTES.length); qText.classList.toggle('long',QUOTES[curQ].length>62);
+  function showCard(){ curQ=nextQ(); qText.textContent=QUOTES[curQ]; qNo.textContent=arNum(curQ+1)+' / '+arNum(QUOTES.length); qText.classList.toggle('long',QUOTES[curQ].length>62); qText.classList.toggle('xlong',QUOTES[curQ].length>100);
     stage.classList.add('open'); cardOpen=true; popping=false; openedAt=performance.now(); tiltLoop(); }
   function closeCard(){ if(!cardOpen) return; stage.classList.remove('open'); cardOpen=false; lastCard=performance.now(); energy=0; }
   function pop(){ if(popping) return; popping=true; energy=0; shake((R()-.5)*2,-2.2,1); rotv+=(R()<.5?-1:1)*.45; ovy-=60;
@@ -596,7 +602,7 @@ if(home){ var scrim=home.querySelector('.hero-scrim'), night=el('div','xm-night'
     g.strokeStyle=gold; g.lineWidth=5; g.strokeRect(54,54,W-108,H-108); g.lineWidth=1.5; g.strokeRect(74,74,W-148,H-148);
     g.textAlign='center'; g.textBaseline='middle'; g.fillStyle='#F0CE8E'; g.font='600 34px "Cormorant Garamond",serif'; try{ g.letterSpacing='8px'; }catch(_){} g.fillText('LIFE ARK · 2027',W/2,170); try{ g.letterSpacing='0px'; }catch(_){}
     g.font='52px serif'; g.fillText('✦',W/2,250);
-    g.direction='rtl'; var fs=QUOTES[curQ].length>62?62:74; g.font='700 '+fs+'px '+fam; var lines=wrapLines(g,QUOTES[curQ],W-260), lh=fs*1.75, y0=H*.5-(lines.length-1)*lh/2+10;
+    g.direction='rtl'; var fs=QUOTES[curQ].length>100?52:(QUOTES[curQ].length>62?62:74); g.font='700 '+fs+'px '+fam; var lines=wrapLines(g,QUOTES[curQ],W-260), lh=fs*1.75, y0=H*.5-(lines.length-1)*lh/2+10;
     g.fillStyle='#F7F3E8'; g.shadowColor='rgba(0,0,0,.5)'; g.shadowBlur=18; for(i=0;i<lines.length;i++) g.fillText(lines[i],W/2,y0+i*lh); g.shadowBlur=0;
     g.fillStyle='#F0CE8E'; g.font='600 40px '+fam; g.fillText('مايكل جابي',W/2,H-250);
     g.direction='ltr'; g.fillStyle='rgba(240,206,142,.75)'; g.font='500 30px "Cormorant Garamond",serif'; g.fillText('lifearkdbt.com',W/2,H-150);
