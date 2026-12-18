@@ -1,5 +1,5 @@
 /* =====================================================================
-   Life Ark — seasonal layer (Christmas 2026 → 7 Jan 2027)
+   Life Ark — seasonal layer (Christmas 2026 → 31 Jan 2027)
    Loaded only by the date-gated loader at the top of site.js, together
    with assets/js/xmas.js. Everything here is additive: delete the loader
    (or let the date pass) and the site is exactly as it was.

@@ -1,5 +1,5 @@
 /* =====================================================================
-   Life Ark — seasonal layer (Christmas 2026 → 7 Jan 2027)
+   Life Ark — seasonal layer (Christmas 2026 → 31 Jan 2027; the bundle offer itself ends 7 Jan)
    Loaded by the date-gated loader at the top of site.js. Additive only:
    snow with depth over every hero, a night grade + a living Christmas
    tree on the homepage hero, gift-wrapped covers that untie themselves
@@ -234,7 +234,7 @@ if(home){ var scrim=home.querySelector('.hero-scrim'), night=el('div','xm-night'
 [].forEach.call(document.querySelectorAll('.book-cover'),function(c){ if(c.querySelector('.bcimg')) c.appendChild(el('i','xm-sheen')); });
 
 // 4) the relationships bundle — books.html only
-(function(){ var first=document.getElementById('relations-2'); if(!first || !document.getElementById('orderModal')) return;
+(function(){ var first=document.getElementById('relations-2'); if(!first || !document.getElementById('orderModal') || Date.now()>END) return;
   var CHECK='<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>';
   var GIFT='<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M2 9h20M12 9v12M12 9c-2.5 0-5-1-5-3.2S10 3 12 9zM12 9c2.5 0 5-1 5-3.2S14 3 12 9z"/></svg>';
   var NAME='باندل العيد — سلسلة عن العلاقات: الكتاب الأول + الكتاب الثاني — Christmas Bundle (Relationships Series, Books 1 + 2)';
