@@ -17,7 +17,7 @@ root.classList.add('xmas');
 var snowOff=false; try{ snowOff=localStorage.getItem('lifeark-snow')==='off'; }catch(_){}
 if(snowOff) root.classList.add('xm-nosnow');
 var R=Math.random, TAU=Math.PI*2;
-var END=Date.UTC(2027,0,7,21,59,59);           // 7 Jan 2027, 23:59:59 Cairo
+var XQ=null; var END=Date.UTC(2027,0,7,21,59,59);           // 7 Jan 2027, 23:59:59 Cairo
 var GIFT_WIRED=true;                            // gift delivery (dedication email) needs a backend update first
 var ORDER_ENDPOINT='https://script.google.com/macros/s/AKfycbw9g6PGoRBuyK1nep1U45EoSBAI0ZUKjI2wXaTdV7Iv-7HWHz-tJNj_yWPSWD4ZBElg/exec'; // same book-delivery web app as site.js
 
@@ -586,7 +586,7 @@ if(home){ var scrim=home.querySelector('.hero-scrim'), night=el('div','xm-night'
     'فقد تكون العودة محاولةً أخيرة لإجبار الماضي على أن يصبح جديرًا بالثمن الذي دفعه الإنسان من أجله.',
     '«لا يمكن أن أكون قد خسرت كل ده علشان مفيش حاجة في الآخر. لازم الحكاية تنتهي بشكل تاني.»',
     'إذا كانت المعاناة هي الشيء الوحيد الذي تعلمنا أن نتقاسمه، فهل نستطيع أن نتعلم كيف نعيش معًا دون أن يحتاج أحدنا إلى أن يتألم؟'
-  ];
+  ]; XQ=QUOTES;
   var stage=el('div','xm-q','<canvas class="xm-q-sparks" aria-hidden="true"></canvas><div class="xm-q-flash" aria-hidden="true"></div>'+
     '<div class="xm-q-card" role="dialog" aria-live="polite" dir="rtl"><div class="xm-q-in">'+
       '<button type="button" class="xm-q-x" aria-label="إغلاق">×</button>'+
@@ -901,5 +901,53 @@ function giftCard(g,form){
   if(reduce) return;
   var tc=el('canvas','xm-tap'); tc.setAttribute('aria-hidden','true'); document.body.appendChild(tc); var sp=Sparks(tc);
   addEventListener('pointerdown',function(e){ if(e.button) return; sp.burst(e.clientX,e.clientY,small?7:9,.42); },{passive:true});
+})();
+/* =====================================================================
+   15) THE DAYS — homepage, under the snow globe. One small door a day from
+   18 Dec to 7 Jan; a day's door opens on one line of Michael's own writing
+   (the shortest of the globe's lines, verbatim). Days still to come stay
+   shut. ?adv=all opens every day for a preview.
+   ===================================================================== */
+(function(){ var gs=document.querySelector('.xm-globe-sec'); if(!gs || !XQ) return;
+  var START=Date.UTC(2026,11,18), N=21, c=new Date(Date.now()+2*3600e3), today=Math.floor((Date.UTC(c.getUTCFullYear(),c.getUTCMonth(),c.getUTCDate())-START)/864e5), i;
+  if(/[?&]adv=all/.test(location.search)) today=N-1;
+  var idx=XQ.map(function(q,n){ return n; }).sort(function(a,b){ return XQ[a].length-XQ[b].length || a-b; }).slice(0,N), order=[]; for(i=0;i<N;i++) order.push(idx[(i*8+5)%N]);
+  var AR='٠١٢٣٤٥٦٧٨٩', ar=function(n){ return String(n).replace(/\d/g,function(d){ return AR[d]; }); };
+  var seen={}; try{ seen=JSON.parse(localStorage.getItem('lifeark-days')||'{}')||{}; }catch(_){}
+  var sec=el('section','xm-adv-sec','<div class="wrap"><p class="xm-adv-eye" aria-hidden="true">18 · 12 — 07 · 01</p><div class="xm-adv-grid"></div><div class="xm-adv-line" aria-live="polite"><span class="xm-adv-star" aria-hidden="true">✦</span><p class="xm-adv-text"></p><p class="xm-adv-by"><span class="lead-ar">مايكل جابي</span><span class="lead-en">Michael Gaby</span></p></div></div>');
+  gs.parentNode.insertBefore(sec,gs.nextSibling);
+  var grid=sec.querySelector('.xm-adv-grid'), line=sec.querySelector('.xm-adv-line'), text=sec.querySelector('.xm-adv-text'), doors=[];
+  function show(n,scroll){ doors.forEach(function(d,k){ d.classList.toggle('sel',k===n); }); line.classList.remove('show');
+    setTimeout(function(){ var q=XQ[order[n]]; text.textContent=q; text.classList.toggle('long',q.length>62); line.classList.add('show'); if(scroll && small){ try{ line.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'}); }catch(_){} } },line.classList.contains('was')?260:30); line.classList.add('was'); }
+  for(i=0;i<N;i++){ (function(n){ var dt=new Date(START+n*864e5), dd=dt.getUTCDate(), mm=dt.getUTCMonth()+1, b=el('button','xm-door'+(n>today?' locked':'')+(n===today?' today':'')+(seen[n] && n<=today?' open':''),'<span class="in" aria-hidden="true">✦</span><span class="fr"><b>'+ar(dd)+'</b><i>'+ar(mm<10?'0'+mm:mm)+'</i></span>');
+      b.type='button'; b.setAttribute('aria-label',dd+' / '+mm); if(n>today) b.setAttribute('aria-disabled','true');
+      b.addEventListener('click',function(){ if(n>today){ b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); return; } b.classList.add('open'); seen[n]=1; try{ localStorage.setItem('lifeark-days',JSON.stringify(seen)); }catch(_){} show(n,true); });
+      grid.appendChild(b); doors.push(b); })(i); }
+  if(today>=0 && today<N && seen[today]) show(today,false);
+})();
+
+/* =====================================================================
+   16) WINTER SOUND — a quiet toggle (off by default) on the homepage, on
+   «في الصالة» and on articles: wind, a low fire with crackles and far
+   bells, all synthesised in the browser (no audio file).
+   ===================================================================== */
+(function(){ var art=/article-/.test(location.pathname); if(!art && !home && !document.querySelector('.salon-logo')) return; if(!(window.AudioContext||window.webkitAudioContext)) return;
+  var b=el('button','seabtn xm-winbtn'+(art?' up':''),'<span class="wv"><i></i><i></i><i></i><i></i></span><span class="sblbl"></span>'); b.type='button'; b.setAttribute('aria-pressed','false'); b.title='صوت الشتا';
+  var lbl=b.querySelector('.sblbl'), OFF='<span class="lead-ar">صوت الشتا</span><span class="lead-en">Winter sound</span>', ON='<span class="lead-ar">الشتا شغّال</span><span class="lead-en">Winter on</span>'; lbl.innerHTML=OFF; document.body.appendChild(b);
+  var AC=null, master=null, on=false, timers=[];
+  function noise(sec){ var n=AC.sampleRate*sec, buf=AC.createBuffer(1,n,AC.sampleRate), d=buf.getChannelData(0); for(var i=0;i<n;i++) d[i]=R()*2-1; return buf; }
+  function build(){ AC=new (window.AudioContext||window.webkitAudioContext)(); master=AC.createGain(); master.gain.value=0; master.connect(AC.destination);
+    var nb=noise(3), w=AC.createBufferSource(); w.buffer=nb; w.loop=true; var bp=AC.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=430; bp.Q.value=.7; var wg=AC.createGain(); wg.gain.value=.085; w.connect(bp); bp.connect(wg); wg.connect(master); w.start();
+    var l1=AC.createOscillator(), l1g=AC.createGain(); l1.frequency.value=.07; l1g.gain.value=.05; l1.connect(l1g); l1g.connect(wg.gain); l1.start();
+    var l2=AC.createOscillator(), l2g=AC.createGain(); l2.frequency.value=.043; l2g.gain.value=170; l2.connect(l2g); l2g.connect(bp.frequency); l2.start();
+    var f=AC.createBufferSource(); f.buffer=nb; f.loop=true; f.playbackRate.value=.6; var lp=AC.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=170; var fg=AC.createGain(); fg.gain.value=.16; f.connect(lp); lp.connect(fg); fg.connect(master); f.start(); }
+  var CB=null;
+  function crackle(){ if(!on) return; var t=AC.currentTime, src=AC.createBufferSource(); CB=CB||noise(.08); src.buffer=CB; var hp=AC.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=1500+R()*2500; var g=AC.createGain(), v=.03+R()*R()*.16; g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.0001,t+.02+R()*.05); src.connect(hp); hp.connect(g); g.connect(master); src.start(t); src.stop(t+.09); timers.push(setTimeout(crackle,40+R()*R()*900)); }
+  var BN=[1318.5,1568,1760,2093,1174.7];
+  function bell(){ if(!on) return; var t=AC.currentTime, f0=BN[Math.floor(R()*BN.length)]; [1,2.01,3.02].forEach(function(m,k){ var o=AC.createOscillator(), g=AC.createGain(); o.type='sine'; o.frequency.value=f0*m; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.016/(k*1.8+1),t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+2.6-k*.6); o.connect(g); g.connect(master); o.start(t); o.stop(t+2.7); }); timers.push(setTimeout(bell,7000+R()*11000)); }
+  function start(){ if(!AC) build(); if(AC.state==='suspended') AC.resume(); on=true; master.gain.cancelScheduledValues(AC.currentTime); master.gain.setTargetAtTime(.9,AC.currentTime,.8); crackle(); timers.push(setTimeout(bell,2500)); b.classList.add('on'); b.setAttribute('aria-pressed','true'); lbl.innerHTML=ON; }
+  function stop(){ on=false; timers.forEach(clearTimeout); timers=[]; if(AC){ master.gain.cancelScheduledValues(AC.currentTime); master.gain.setTargetAtTime(0,AC.currentTime,.25); setTimeout(function(){ if(!on && AC) AC.suspend(); },1200); } b.classList.remove('on'); b.setAttribute('aria-pressed','false'); lbl.innerHTML=OFF; }
+  b.addEventListener('click',function(){ try{ if(on) stop(); else start(); }catch(_){} });
+  document.addEventListener('visibilitychange',function(){ if(document.hidden && on) stop(); });
 })();
 })();
