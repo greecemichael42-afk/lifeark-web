@@ -298,8 +298,8 @@ if(home){ var scrim=home.querySelector('.hero-scrim'), night=el('div','xm-night'
       var notes=form.querySelector('textarea[name="notes"]'); var slot=notes?notes.closest('div'):null; form.insertBefore(g,slot||form.lastElementChild); giftCard(g,form); }
     var card=modal.querySelector('.modal-card'); if(card) card.scrollTop=0; }
   sec.addEventListener('click',function(e){ var b=e.target.closest('[data-xb]'); if(b) open(b.getAttribute('data-xb')); });
-  // The bundle goes through the existing delivery backend as two orders (book one + book two), each with the
-  // same receipt, so Michael approves both and each book is emailed as usual. Nothing in the backend changes.
+  // The bundle goes to the delivery backend as ONE order whose book is both keys joined by a comma
+  // (backend v15+): Michael gets one email with one approve button, and that one press emails both books.
   document.addEventListener('submit',function(e){ if(e.target!==form || !mode) return; e.preventDefault(); e.stopImmediatePropagation();
     if(mode==='gift' && !GIFT_WIRED){ if(!form.querySelector('.xm-preview-note')){ var n=el('div','xm-preview-note','نسخة معاينة: إرسال الهدية لسه مش مفعّل.'); form.appendChild(n); n.scrollIntoView({block:'center',behavior:'smooth'}); } return; }
     var f=form, name=(f.fullname.value||'').trim(), wa=(f.whatsapp.value||'').trim(), email=(f.email.value||'').trim();
@@ -312,8 +312,8 @@ if(home){ var scrim=home.querySelector('.hero-scrim'), night=el('div','xm-night'
       if(!ge || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((ge.value||'').trim())){ if(ge){ bad(ge); ge.scrollIntoView({block:'center'}); } return; }
       gift={ name:gn.value.trim(), email:ge.value.trim(), note:((gt&&gt.value)||'').trim().slice(0,400) }; }
     var file=rc.files[0], ref=(f.reference.value||'').trim()||'—';
-    var send=function(b64){ ['relations-1','relations-2'].forEach(function(key,n){
-        var payload={ name:gift?gift.name:name, email:gift?gift.email:email, whatsapp:wa, book:key, method:f.method.value, reference:ref+' · باندل العيد (500 ج.م / $50 للكتابين) — '+(n+1)+' من 2', receipt:b64?{ name:file.name, type:file.type, dataBase64:b64 }:null };
+    var send=function(b64){ ['relations-1,relations-2'].forEach(function(key){
+        var payload={ name:gift?gift.name:name, email:gift?gift.email:email, whatsapp:wa, book:key, method:f.method.value, reference:ref+' · باندل العيد (500 ج.م / $50 للكتابين)', receipt:b64?{ name:file.name, type:file.type, dataBase64:b64 }:null };
         if(gift){ payload.giftFrom=name; payload.giverEmail=email; payload.giftNote=gift.note; payload.reference+=' · هدية'; }
         try{ fetch(ORDER_ENDPOINT,{method:'POST',body:JSON.stringify(payload),mode:'no-cors'}).catch(function(){}); }catch(_){} });
       var v=document.getElementById('orderView'), d=document.getElementById('orderDone'); if(v) v.style.display='none'; if(d) d.style.display='block'; var c=modal.querySelector('.modal-card'); if(c) c.scrollTop=0; clean(); };
