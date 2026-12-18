@@ -278,3 +278,6 @@ html.xm-nosnow .xm-frost{opacity:0!important}
 .xm-wahat.wig{animation:xmwig .7s ease}
 @keyframes xmwig{25%{transform:rotate(-34deg)}60%{transform:rotate(-8deg)}100%{transform:rotate(-20deg)}}
 @media print{.xm-frost,.xm-wahat{display:none!important}}
+/* ---------- fireworks (New Year's night, 7 Jan) ---------- */
+.xm-fw{position:absolute;top:0;left:0;width:100%;z-index:4;pointer-events:none}
+@media print{.xm-fw{display:none!important}}
