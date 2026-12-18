@@ -1142,8 +1142,10 @@
   .hero-media.fan .fan-series .hmcover{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;transition:transform .5s var(--ease),box-shadow .4s,border-color .4s}
   .hero-media.fan .fan-series .fs-a{transform:none;z-index:2}
   .hero-media.fan .fan-series .fs-b{transform:translate(-9%,-5%) rotate(-7deg);z-index:1}
+  .hero-media.fan .fan-series .fs-c{transform:translate(-18%,-9%) rotate(-13deg);z-index:0}
   .hero-media.fan .fan-series:hover .fs-a,.hero-media.fan .fan-series:focus-within .fs-a,.hero-media.fan .fan-series.spread .fs-a{transform:translateX(4%) rotate(4deg)}
-  .hero-media.fan .fan-series:hover .fs-b,.hero-media.fan .fan-series:focus-within .fs-b,.hero-media.fan .fan-series.spread .fs-b{transform:translateX(-82%) rotate(-7deg)}
+  .hero-media.fan .fan-series:hover .fs-b,.hero-media.fan .fan-series:focus-within .fs-b,.hero-media.fan .fan-series.spread .fs-b{transform:translateX(-76%) rotate(-5deg)}
+  .hero-media.fan .fan-series:hover .fs-c,.hero-media.fan .fan-series:focus-within .fs-c,.hero-media.fan .fan-series.spread .fs-c{transform:translate(-154%,3%) rotate(-12deg)}
   .hero-media.fan .fan-series .hmcover:hover{border-color:var(--gold);box-shadow:0 42px 72px -26px rgba(217,182,117,.5);z-index:3}
   .hero-media.fan .fan-tag{position:absolute;z-index:4;left:50%;bottom:-13px;transform:translateX(-50%);white-space:nowrap;font-size:.66rem;font-weight:700;letter-spacing:.01em;padding:4px 11px;border-radius:999px;color:#1a1408;background:linear-gradient(135deg,var(--gold-bright),var(--gold));box-shadow:0 8px 18px -8px rgba(0,0,0,.8);pointer-events:none}
   @media(max-width:560px){.hero-media.fan{margin-top:30px;height:calc(var(--w)*1.415 + 84px)}.hero-media.fan .fan-tag{font-size:.6rem;padding:3px 9px}}
