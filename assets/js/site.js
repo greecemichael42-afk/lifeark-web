@@ -13,7 +13,7 @@
 
 /* Seasonal layer — Christmas 2026. Loads assets/css/xmas.css + assets/js/xmas.js until the end of 31 Jan 2027 (Cairo),
    then loads nothing and the site is exactly as before. ?xmas=0 / ?xmas=1 force it off / on for testing. */
-(function(){ var V='2026121819', on=Date.now()<Date.UTC(2027,0,31,22,0,0), q=location.search;
+(function(){ var V='2026122301', on=Date.now()<Date.UTC(2027,0,31,22,0,0), q=location.search;
   if(/[?&]xmas=0/.test(q)) on=false; if(/[?&]xmas=1/.test(q)) on=true; if(!on) return;
   var l=document.createElement('link'); l.rel='stylesheet'; l.href='assets/css/xmas.css?v='+V; document.head.appendChild(l);
   var s=document.createElement('script'); s.src='assets/js/xmas.js?v='+V; s.defer=true; document.head.appendChild(s);
@@ -1608,6 +1608,7 @@ const hdr=document.getElementById('hdr');
 
     // ---- 3) «اقرأ أيضًا» — two neighbours, after the write-box (the last thing on the page is a next read)
     var A = {
+      'article-mounir': ['هو ده منير اللي بحبّه', 'That\'s the Mounir I Love', 'الفقد ومحبة النفس', 'Loss &amp; Self-Love'],
       'article-self-harm': ['جسدٌ يُكتب عليه ما عجز صاحبه عن قوله', 'A Body Written On With What Its Owner Could Not Say', 'إيذاء الذات', 'Self-Harm'],
       'article-emptiness': ['الفراغ الذي لن يمتلئ', 'The Emptiness That Will Not Be Filled', 'الفراغ والقبول', 'Emptiness &amp; Acceptance'],
       'article-avoid-pain': ['أن تتألم كي لا تتألم', 'To Hurt So As Not to Hurt', 'المعاناة والتجنب', 'Suffering &amp; Avoidance'],
@@ -1636,6 +1637,7 @@ const hdr=document.getElementById('hdr');
       'article-adhd': ['ADHD: ما وراء الصورة الشائعة', 'ADHD: Beyond the Common Picture', 'فرط الحركة وتشتت الانتباه', 'ADHD']
     };
     var R = {
+      'article-mounir': ['article-self-forgiveness', 'article-grief'],
       'article-self-harm': ['article-emptiness', 'article-bpd'],
       'article-emptiness': ['article-self-harm', 'article-avoid-pain'],
       'article-avoid-pain': ['article-emptiness', 'article-rescued'],
@@ -1643,7 +1645,7 @@ const hdr=document.getElementById('hdr');
       'article-hope': ['article-utopia', 'article-pain'],
       'article-forgive-all': ['article-self-forgiveness', 'article-eden'],
       'article-crushed-dreams': ['article-abandonment', 'article-self-forgiveness'],
-      'article-self-forgiveness': ['article-forgive-all', 'article-grief'],
+      'article-self-forgiveness': ['article-mounir', 'article-forgive-all'],
       'article-grief': ['article-self-forgiveness', 'article-healing'],
       'article-trauma-lens': ['article-survivor', 'article-amina-trauma'],
       'article-survivor': ['article-rescued', 'article-trauma-lens'],
