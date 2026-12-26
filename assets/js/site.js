@@ -13,7 +13,7 @@
 
 /* Seasonal layer — Christmas 2026. Loads assets/css/xmas.css + assets/js/xmas.js until the end of 31 Jan 2027 (Cairo),
    then loads nothing and the site is exactly as before. ?xmas=0 / ?xmas=1 force it off / on for testing. */
-(function(){ var V='2026122302', on=Date.now()<Date.UTC(2027,0,31,22,0,0), q=location.search;
+(function(){ var V='2026122601', on=Date.now()<Date.UTC(2027,0,31,22,0,0), q=location.search;
   if(/[?&]xmas=0/.test(q)) on=false; if(/[?&]xmas=1/.test(q)) on=true; if(!on) return;
   var l=document.createElement('link'); l.rel='stylesheet'; l.href='assets/css/xmas.css?v='+V; document.head.appendChild(l);
   var s=document.createElement('script'); s.src='assets/js/xmas.js?v='+V; s.defer=true; document.head.appendChild(s);
@@ -297,7 +297,7 @@ const hdr=document.getElementById('hdr');
     // Michael approves from his email, the book is emailed to the buyer automatically.
     // See book-delivery/Code.gs. Leave '' to fall back to the old WhatsApp flow.
     const BOOK_ORDER_ENDPOINT='https://script.google.com/macros/s/AKfycbw9g6PGoRBuyK1nep1U45EoSBAI0ZUKjI2wXaTdV7Iv-7HWHz-tJNj_yWPSWD4ZBElg/exec';
-    const BOOK_KEYS=[{k:'رُكوب الموج',key:'rokoub'},{k:'العقل الصافي',key:'clear-mind'},{k:'المِيزان',key:'mizan'},{k:'اليقظة الذهنية',key:'hurriya'},{k:'عادت إلى الجحيم',key:'marsha'},{k:'حضرة العدم',key:'adam'},{k:'العالم الذي تخاف منه',key:'relations-3'},{k:'الحق في ألا يختارني',key:'relations-2'},{k:'البدء كانت علاقة',key:'relations-1'}];
+    const BOOK_KEYS=[{k:'رُكوب الموج',key:'rokoub'},{k:'العقل الصافي',key:'clear-mind'},{k:'المِيزان',key:'mizan'},{k:'اليقظة الذهنية',key:'hurriya'},{k:'عادت إلى الجحيم',key:'marsha'},{k:'حضرة العدم',key:'adam'},{k:'الكتاب الرابع',key:'relations-4'},{k:'العالم الذي تخاف منه',key:'relations-3'},{k:'الحق في ألا يختارني',key:'relations-2'},{k:'البدء كانت علاقة',key:'relations-1'}];
     const bookKeyFor=(product)=>{ const m=BOOK_KEYS.find(b=>(product||'').indexOf(b.k)>=0); return m?m.key:''; };
     // price shown in the modal pay-box, matched by a substring of the product name
     const ORDER_PRICES=[
@@ -307,6 +307,7 @@ const hdr=document.getElementById('hdr');
       {k:'اليقظة الذهنية', ar:'حوّل قيمة الكتاب (1000 ج.م / $50) إلى:', en:'Transfer the book price (1000 EGP / $50) to:'},
       {k:'عادت إلى الجحيم', ar:'حوّل قيمة الكتاب (500 ج.م / $50) إلى:', en:'Transfer the book price (500 EGP / $50) to:'},
       {k:'حضرة العدم', ar:'حوّل قيمة الكتاب (850 ج.م / $50) إلى:', en:'Transfer the book price (850 EGP / $50) to:'},
+      {k:'الكتاب الرابع', ar:'حوّل قيمة الكتاب (300 ج.م / $50) إلى:', en:'Transfer the book price (300 EGP / $50) to:'},
       {k:'العالم الذي تخاف منه', ar:'حوّل قيمة الكتاب (400 ج.م / $50) إلى:', en:'Transfer the book price (400 EGP / $50) to:'},
       {k:'الحق في ألا يختارني', ar:'حوّل قيمة الكتاب (300 ج.م / $50) إلى:', en:'Transfer the book price (300 EGP / $50) to:'},
       {k:'البدء كانت علاقة', ar:'حوّل قيمة الكتاب (300 ج.م / $50) إلى:', en:'Transfer the book price (300 EGP / $50) to:'}

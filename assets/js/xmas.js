@@ -233,36 +233,52 @@ if(home){ var scrim=home.querySelector('.hero-scrim'), night=el('div','xm-night'
 // sheen on the big covers down the page
 [].forEach.call(document.querySelectorAll('.book-cover'),function(c){ if(c.querySelector('.bcimg')) c.appendChild(el('i','xm-sheen')); });
 
-// 4) the relationships bundle — books.html only
-(function(){ var first=document.getElementById('relations-2'); if(!first || !document.getElementById('orderModal') || Date.now()>END) return;
+// 4) the relationships bundles — books.html only. One card per bundle (same build), sharing one order/gift flow below.
+(function(){ if(!document.getElementById('orderModal') || Date.now()>END) return;
   var CHECK='<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>';
   var GIFT='<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M2 9h20M12 9v12M12 9c-2.5 0-5-1-5-3.2S10 3 12 9zM12 9c2.5 0 5-1 5-3.2S14 3 12 9z"/></svg>';
-  var NAME='باندل العيد — سلسلة عن العلاقات: الكتاب الأول + الكتاب الثاني — Christmas Bundle (Relationships Series, Books 1 + 2)';
-  var sec=el('section','svc xm-bundle-sec'); sec.id='bundle';
+  var BUNDLES=[
+    { id:'bundle-2', before:'relations-4', keys:'relations-3,relations-4', covers:['relations-3','relations-4'], old:'700',
+      name:'باندل العيد — سلسلة عن العلاقات: الكتاب الثالث + الكتاب الرابع — Christmas Bundle (Relationships Series, Books 3 + 4)',
+      h3:['سلسلة عن العلاقات · الكتابان الجديدان معًا','The Relationships Series · The Two New Books Together'],
+      sub:['في البدء كانت علاقة — الكتاب الثالث: أصبحتُ العالم الذي تخاف منه + الكتاب الرابع: دفعتُ نفسي ثمنًا','In the Beginning Was a Relationship — Book Three: I Became the World You Fear + Book Four: I Paid with Myself'],
+      size:['٢٥ فصلًا — ٩٢٢ صفحة','25 chapters — 922 pages'], pill:['عرض العيد · ٣ + ٤','Christmas Offer · 3 + 4'],
+      ref:'باندل العيد · الكتابان الثالث والرابع (500 ج.م / $50 للكتابين)' },
+    { id:'bundle', before:'relations-2', keys:'relations-1,relations-2', covers:['relations-1','relations-2'], old:'600',
+      name:'باندل العيد — سلسلة عن العلاقات: الكتاب الأول + الكتاب الثاني — Christmas Bundle (Relationships Series, Books 1 + 2)',
+      h3:['سلسلة عن العلاقات · الكتابان معًا','The Relationships Series · Both Books Together'],
+      sub:['في البدء كانت علاقة — الكتاب الأول + الكتاب الثاني: له الحق في ألا يختارني','In the Beginning Was a Relationship — Book One + Book Two: He Has the Right Not to Choose Me'],
+      size:['٢٢ فصلًا — ٩١١ صفحة','22 chapters — 911 pages'], pill:['عرض العيد · ١ + ٢','Christmas Offer · 1 + 2'],
+      ref:'باندل العيد (500 ج.م / $50 للكتابين)' }
+  ].filter(function(b){ return document.getElementById(b.before); });
+  if(!BUNDLES.length) return;
+  var nav=document.querySelector('.subnav .wrap'), navFirst=nav?nav.firstChild:null, cur=null, open=function(){};
+  BUNDLES.forEach(function(B){ var first=document.getElementById(B.before);
+  var sec=el('section','svc xm-bundle-sec'); sec.id=B.id;
   sec.innerHTML='<div class="wrap"><div class="xm-bundle">'+
     '<div class="xb-stage" aria-hidden="true"><div class="xb-glow"></div><canvas class="xm-tree xb-tree"></canvas><div class="xb-floor"></div>'+
       '<div class="xb-books">'+
-        '<span class="xb-bk b1"><span class="bk"></span><i class="sp"></i><i class="pg"></i><img src="assets/img/relations-1-cover.jpg" alt="" /><i class="xm-sheen"></i></span>'+
-        '<span class="xb-bk b2"><span class="bk"></span><i class="sp"></i><i class="pg"></i><img src="assets/img/relations-2-cover.jpg" alt="" /><i class="xm-sheen"></i></span>'+
+        '<span class="xb-bk b1"><span class="bk"></span><i class="sp"></i><i class="pg"></i><img src="assets/img/'+B.covers[0]+'-cover.jpg" alt="" /><i class="xm-sheen"></i></span>'+
+        '<span class="xb-bk b2"><span class="bk"></span><i class="sp"></i><i class="pg"></i><img src="assets/img/'+B.covers[1]+'-cover.jpg" alt="" /><i class="xm-sheen"></i></span>'+
         '<span class="xb-tie"><i class="v"></i><i class="h"></i><i class="bow"></i><i class="knot"></i></span>'+
       '</div><canvas class="xb-spark"></canvas></div>'+
     '<div class="xb-info">'+
       '<div class="pt">'+GIFT.replace('<svg','<svg')+'<span class="lead-ar">عرض العيد · حتى ٧ يناير</span><span class="lead-en">Christmas offer · until 7 January</span></div>'+
-      '<h3><span class="lead-ar">سلسلة عن العلاقات · الكتابان معًا</span><span class="lead-en">The Relationships Series · Both Books Together</span></h3>'+
-      '<p class="sub"><span class="lead-ar">في البدء كانت علاقة — الكتاب الأول + الكتاب الثاني: له الحق في ألا يختارني</span><span class="lead-en">In the Beginning Was a Relationship — Book One + Book Two: He Has the Right Not to Choose Me</span></p>'+
+      '<h3><span class="lead-ar">'+B.h3[0]+'</span><span class="lead-en">'+B.h3[1]+'</span></h3>'+
+      '<p class="sub"><span class="lead-ar">'+B.sub[0]+'</span><span class="lead-en">'+B.sub[1]+'</span></p>'+
       '<ul>'+
-        '<li>'+CHECK+'<span><span class="lead-ar">٢٢ فصلًا — ٩١١ صفحة</span><span class="lead-en">22 chapters — 911 pages</span></span></li>'+
+        '<li>'+CHECK+'<span><span class="lead-ar">'+B.size[0]+'</span><span class="lead-en">'+B.size[1]+'</span></span></li>'+
         '<li>'+CHECK+'<span><span class="lead-ar">نسختان PDF تصلان على إيميلك بعد تأكيد الدفع</span><span class="lead-en">Two PDFs emailed to you once payment is confirmed</span></span></li>'+
         (GIFT_WIRED?'<li>'+CHECK+'<span><span class="lead-ar">ويمكن إرسالهما هدية باسمك إلى إيميل شخص آخر</span><span class="lead-en">Or send them as a gift, in your name, to someone else&rsquo;s email</span></span></li>':'')+
       '</ul>'+
-      '<div class="xb-price"><s><span class="lead-ar">600 ج.م</span><span class="lead-en">600 EGP</span></s><b><span class="lead-ar">500 ج.م</span><span class="lead-en">500 EGP</span></b><span class="xb-usd xb-sep">/</span><span class="xb-usd">$50</span></div>'+
-      '<div class="xb-count" id="xbCount"></div>'+
+      '<div class="xb-price"><s><span class="lead-ar">'+B.old+' ج.م</span><span class="lead-en">'+B.old+' EGP</span></s><b><span class="lead-ar">500 ج.م</span><span class="lead-en">500 EGP</span></b><span class="xb-usd xb-sep">/</span><span class="xb-usd">$50</span></div>'+
+      '<div class="xb-count"></div>'+
       '<p class="xb-until"><span class="lead-ar">ينتهي العرض مع نهاية يوم ٧ يناير</span><span class="lead-en">The offer ends at the close of 7 January</span></p>'+
       '<div class="xb-buy"><button type="button" class="btn btn-gold" data-xb="buy"><span class="lead-ar">اطلب الكتابين</span><span class="lead-en">Order Both Books</span></button>'+
       (GIFT_WIRED?'<button type="button" class="btn btn-ghost" data-xb="gift">'+GIFT+'<span class="lead-ar">أرسلهما هدية</span><span class="lead-en">Send as a Gift</span></button>':'')+'</div>'+
     '</div></div></div>';
   first.parentNode.insertBefore(sec,first);
-  var nav=document.querySelector('.subnav .wrap'); if(nav){ var pill=el('a','xm-pill','<span class="lead-ar">عرض العيد</span><span class="lead-en">Christmas Offer</span>'); pill.href='#bundle'; nav.insertBefore(pill,nav.firstChild); }
+  if(nav){ var pill=el('a','xm-pill','<span class="lead-ar">'+B.pill[0]+'</span><span class="lead-en">'+B.pill[1]+'</span>'); pill.href='#'+B.id; nav.insertBefore(pill,navFirst); }
   Snow(sec,{density:.55});
   var card=sec.querySelector('.xm-bundle'), stage=sec.querySelector('.xb-stage'), books=sec.querySelector('.xb-books');
   Tree(sec.querySelector('.xb-tree'),{dense:true,interactive:true});
@@ -274,7 +290,7 @@ if(home){ var scrim=home.querySelector('.hero-scrim'), night=el('div','xm-night'
     ['pointerleave','pointerup','pointercancel'].forEach(function(ev){ stage.addEventListener(ev,function(){ books.style.removeProperty('--ry'); books.style.removeProperty('--rx'); }); }); }
 
   // split-flap countdown
-  var units=[['d','يوم','days'],['h','ساعة','hours'],['m','دقيقة','min'],['s','ثانية','sec']], cards={}, cnt=document.getElementById('xbCount');
+  var units=[['d','يوم','days'],['h','ساعة','hours'],['m','دقيقة','min'],['s','ثانية','sec']], cards={}, cnt=sec.querySelector('.xb-count');
   units.forEach(function(u,n){ var f=el('div','fc','<div class="fc-card"><span class="t"></span><span class="b"></span><span class="ft"></span><span class="fb"></span></div><em><span class="lead-ar">'+u[1]+'</span><span class="lead-en">'+u[2]+'</span></em>'); cnt.appendChild(f); cards[u[0]]={c:f.firstChild,v:null}; if(n<3) cnt.appendChild(el('span','fc-sep',':')); });
   function setCard(o,v){ v=(v<10?'0':'')+v; if(o.v===v) return; var c=o.c, q=function(s){ return c.querySelector(s); }, old=o.v; o.v=v;
     if(old===null||reduce){ ['.t','.b','.ft','.fb'].forEach(function(s){ q(s).textContent=v; }); return; }
@@ -282,13 +298,15 @@ if(home){ var scrim=home.querySelector('.hero-scrim'), night=el('div','xm-night'
     clearTimeout(o.tm); o.tm=setTimeout(function(){ q('.b').textContent=v; q('.ft').textContent=v; c.classList.remove('flip'); },640); }
   function tick(){ var ms=Math.max(0,END-Date.now()), s=Math.floor(ms/1000); setCard(cards.d,Math.floor(s/86400)); setCard(cards.h,Math.floor(s%86400/3600)); setCard(cards.m,Math.floor(s%3600/60)); setCard(cards.s,s%60); }
   tick(); setInterval(tick,1000);
+  sec.addEventListener('click',function(e){ var b=e.target.closest('[data-xb]'); if(b) open(b.getAttribute('data-xb'),B); });
+  });
 
-  // order / gift — rides the existing order modal without touching its code
+  // order / gift — rides the existing order modal without touching its code; `cur` is the bundle being ordered
   var modal=document.getElementById('orderModal'), form=document.getElementById('orderForm'), prod=document.getElementById('orderProduct'), feeAr=document.getElementById('orderFeeAr'), feeEn=document.getElementById('orderFeeEn'), mode='';
-  function clean(){ mode=''; var g=form.querySelector('.xm-giftfields'); if(g) g.remove(); var n=form.querySelector('.xm-preview-note'); if(n) n.remove(); }
+  function clean(){ mode=''; cur=null; var g=form.querySelector('.xm-giftfields'); if(g) g.remove(); var n=form.querySelector('.xm-preview-note'); if(n) n.remove(); }
   document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-order]'); if(b && !b.hasAttribute('data-xb-proxy')) clean(); },true);
-  function open(kind){ var any=document.querySelector('[data-order]'); if(!any) return; any.setAttribute('data-xb-proxy',''); any.click(); any.removeAttribute('data-xb-proxy'); clean(); mode=kind;
-    prod.value=NAME+(kind==='gift'?' · هدية / Gift':'');
+  open=function(kind,B){ var any=document.querySelector('[data-order]'); if(!any) return; any.setAttribute('data-xb-proxy',''); any.click(); any.removeAttribute('data-xb-proxy'); clean(); mode=kind; cur=B;
+    prod.value=B.name+(kind==='gift'?' · هدية / Gift':'');
     if(feeAr) feeAr.textContent='حوّل قيمة الكتابين (500 ج.م / $50) إلى:'; if(feeEn) feeEn.textContent='Transfer the price of both books (500 EGP / $50) to:';
     if(kind==='gift'){ var g=el('div','xm-giftfields',
         '<div class="gh"><span class="lead-ar">بيانات الهدية</span><span class="lead-en">Gift details</span></div>'+
@@ -296,11 +314,10 @@ if(home){ var scrim=home.querySelector('.hero-scrim'), night=el('div','xm-night'
         '<div><label><span class="lead-ar">بريده الإلكتروني</span><span class="lead-en">Recipient&rsquo;s email</span></label><input type="email" name="gift_email" placeholder="example@email.com" /></div>'+
         '<div><label><span class="lead-ar">كلمة إهداء (اختياري)</span><span class="lead-en">A dedication (optional)</span></label><textarea name="gift_note"></textarea></div>');
       var notes=form.querySelector('textarea[name="notes"]'); var slot=notes?notes.closest('div'):null; form.insertBefore(g,slot||form.lastElementChild); giftCard(g,form); }
-    var card=modal.querySelector('.modal-card'); if(card) card.scrollTop=0; }
-  sec.addEventListener('click',function(e){ var b=e.target.closest('[data-xb]'); if(b) open(b.getAttribute('data-xb')); });
+    var card=modal.querySelector('.modal-card'); if(card) card.scrollTop=0; };
   // The bundle goes to the delivery backend as ONE order whose book is both keys joined by a comma
   // (backend v15+): Michael gets one email with one approve button, and that one press emails both books.
-  document.addEventListener('submit',function(e){ if(e.target!==form || !mode) return; e.preventDefault(); e.stopImmediatePropagation();
+  document.addEventListener('submit',function(e){ if(e.target!==form || !mode || !cur) return; e.preventDefault(); e.stopImmediatePropagation();
     if(mode==='gift' && !GIFT_WIRED){ if(!form.querySelector('.xm-preview-note')){ var n=el('div','xm-preview-note','نسخة معاينة: إرسال الهدية لسه مش مفعّل.'); form.appendChild(n); n.scrollIntoView({block:'center',behavior:'smooth'}); } return; }
     var f=form, name=(f.fullname.value||'').trim(), wa=(f.whatsapp.value||'').trim(), email=(f.email.value||'').trim();
     var bad=function(x){ x.focus(); x.style.borderColor='#e0894f'; };
@@ -312,8 +329,8 @@ if(home){ var scrim=home.querySelector('.hero-scrim'), night=el('div','xm-night'
       if(!ge || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((ge.value||'').trim())){ if(ge){ bad(ge); ge.scrollIntoView({block:'center'}); } return; }
       gift={ name:gn.value.trim(), email:ge.value.trim(), note:((gt&&gt.value)||'').trim().slice(0,400) }; }
     var file=rc.files[0], ref=(f.reference.value||'').trim()||'—';
-    var send=function(b64){ ['relations-1,relations-2'].forEach(function(key){
-        var payload={ name:gift?gift.name:name, email:gift?gift.email:email, whatsapp:wa, book:key, method:f.method.value, reference:ref+' · باندل العيد (500 ج.م / $50 للكتابين)', receipt:b64?{ name:file.name, type:file.type, dataBase64:b64 }:null };
+    var B=cur, send=function(b64){ [B.keys].forEach(function(key){
+        var payload={ name:gift?gift.name:name, email:gift?gift.email:email, whatsapp:wa, book:key, method:f.method.value, reference:ref+' · '+B.ref, receipt:b64?{ name:file.name, type:file.type, dataBase64:b64 }:null };
         if(gift){ payload.giftFrom=name; payload.giverEmail=email; payload.giftNote=gift.note; payload.reference+=' · هدية'; }
         try{ fetch(ORDER_ENDPOINT,{method:'POST',body:JSON.stringify(payload),mode:'no-cors'}).catch(function(){}); }catch(_){} });
       var v=document.getElementById('orderView'), d=document.getElementById('orderDone'); if(v) v.style.display='none'; if(d) d.style.display='block'; var c=modal.querySelector('.modal-card'); if(c) c.scrollTop=0; clean(); };
